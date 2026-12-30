@@ -1,0 +1,72 @@
+{"id": "q_s3_phongtro_1", "business_id": "syn3_phongtro", "question": "tien dien thang 4 ca day tro la bao nhieu vay", "as_of_date": "2026-06-30"}
+{"id": "q_s3_phongtro_2", "business_id": "syn3_phongtro", "question": "từ đầu năm tới nay có bnhiu hợp đồng thuê mới z", "as_of_date": "2026-06-30"}
+{"id": "q_s3_phongtro_3", "business_id": "syn3_phongtro", "question": "3 phòng có tiền phải thu cao nhất tháng 5 là phòng nào, xếp từ cao xuống thấp", "as_of_date": "2026-06-30"}
+{"id": "q_s3_phongtro_4", "business_id": "syn3_phongtro", "question": "phòng nào tiền điện cao nhất tháng 3 vậy", "as_of_date": "2026-06-30"}
+{"id": "q_s3_phongtro_5", "business_id": "syn3_phongtro", "question": "tiền điện chiếm bnhiu % tổng tiền phải thu th 6 z", "as_of_date": "2026-06-30"}
+{"id": "q_s3_phongtro_6", "business_id": "syn3_phongtro", "question": "tiền điện tháng 5 so với tháng 4 tăng giảm bao nhiêu %", "as_of_date": "2026-06-30"}
+{"id": "q_s3_phongtro_7", "business_id": "syn3_phongtro", "question": "ngày 15/6 có mấy phòng đang có người thuê vậy", "as_of_date": "2026-06-30"}
+{"id": "q_s3_phongtro_8", "business_id": "syn3_phongtro", "question": "tính đến hôm nay khách còn nợ tổng bao nhiêu tiền trọ (cộng dồn các tháng)", "as_of_date": "2026-06-30"}
+{"id": "q_s3_phongtro_9", "business_id": "syn3_phongtro", "question": "tháng 5 chủ trọ chi bao nhiêu tiền sửa chữa phòng?", "as_of_date": "2026-06-30"}
+{"id": "q_s3_sanbong_1", "business_id": "syn3_sanbong", "question": "thang 4 shop thu duoc bao nhieu tien thue san vay", "as_of_date": "2026-06-30"}
+{"id": "q_s3_sanbong_2", "business_id": "syn3_sanbong", "question": "tháng 5 có bnhiu lượt đặt sân (ko tính huỷ) z", "as_of_date": "2026-06-30"}
+{"id": "q_s3_sanbong_3", "business_id": "syn3_sanbong", "question": "tuần trước có bao nhiêu khách khác nhau đặt sân vậy", "as_of_date": "2026-06-30"}
+{"id": "q_s3_sanbong_4", "business_id": "syn3_sanbong", "question": "3 sân có nhiều giờ đặt nhất tháng 5, xếp từ nhiều xuống ít", "as_of_date": "2026-06-30"}
+{"id": "q_s3_sanbong_5", "business_id": "syn3_sanbong", "question": "từ đầu năm sân nào có dthu cao nhất vậy shop", "as_of_date": "2026-06-30"}
+{"id": "q_s3_sanbong_6", "business_id": "syn3_sanbong", "question": "giờ cao điểm chiếm bao nhiêu % tổng số giờ đặt tháng 6?", "as_of_date": "2026-06-30"}
+{"id": "q_s3_sanbong_7", "business_id": "syn3_sanbong", "question": "dthu tiền sân th này so với th trước tăng giảm bnhiu % z", "as_of_date": "2026-06-30"}
+{"id": "q_s3_sanbong_8", "business_id": "syn3_sanbong", "question": "ngày 20/6 lúc 19h có mấy sân đang có người đá vậy", "as_of_date": "2026-06-30"}
+{"id": "q_s3_sanbong_9", "business_id": "syn3_sanbong", "question": "tháng 5 tiền điện chiếu sáng sân hết bao nhiêu?", "as_of_date": "2026-06-30"}
+{"id": "q_s3_mamnon_1", "business_id": "syn3_mamnon", "question": "tháng 4 tổng học phí phải thu của cả nhóm là bao nhiêu, đã trừ tiền hoàn nghỉ có phép", "as_of_date": "2026-06-30"}
+{"id": "q_s3_mamnon_2", "business_id": "syn3_mamnon", "question": "th 5 có bnhiu lượt nghỉ có phép vậy cô", "as_of_date": "2026-06-30"}
+{"id": "q_s3_mamnon_3", "business_id": "syn3_mamnon", "question": "tháng 5 có bao nhiêu bé nghỉ không phép (mỗi bé tính một lần)", "as_of_date": "2026-06-30"}
+{"id": "q_s3_mamnon_4", "business_id": "syn3_mamnon", "question": "từ đầu năm 3 bé nghỉ học nhiều ngày nhất là ai, xếp từ nhiều xuống ít", "as_of_date": "2026-06-30"}
+{"id": "q_s3_mamnon_5", "business_id": "syn3_mamnon", "question": "lớp nào có học phí phải thu cao nhất tháng 5 z", "as_of_date": "2026-06-30"}
+{"id": "q_s3_mamnon_6", "business_id": "syn3_mamnon", "question": "nghỉ không phép chiếm bao nhiêu % tổng lượt nghỉ tháng 4?", "as_of_date": "2026-06-30"}
+{"id": "q_s3_mamnon_7", "business_id": "syn3_mamnon", "question": "tiền hoàn nghỉ có phép tháng 5 so tháng 4 tăng giảm bnhiu %", "as_of_date": "2026-06-30"}
+{"id": "q_s3_mamnon_8", "business_id": "syn3_mamnon", "question": "ngày 15/6 có bao nhiêu bé đang đi học vậy cô", "as_of_date": "2026-06-30"}
+{"id": "q_s3_mamnon_9", "business_id": "syn3_mamnon", "question": "tháng 4 có bao nhiêu bé nghỉ vì ốm?", "as_of_date": "2026-06-30"}
+{"id": "q_s3_tiembanh_1", "business_id": "syn3_tiembanh", "question": "dthu bánh tháng 5 là bao nhiêu vậy shop", "as_of_date": "2026-06-30"}
+{"id": "q_s3_tiembanh_2", "business_id": "syn3_tiembanh", "question": "tuần trước có bnhiu khách khác nhau đặt bánh z", "as_of_date": "2026-06-30"}
+{"id": "q_s3_tiembanh_3", "business_id": "syn3_tiembanh", "question": "3 món bán chạy nhất (theo sl) từ đầu năm là món nào, xếp từ cao xuống thấp", "as_of_date": "2026-06-30"}
+{"id": "q_s3_tiembanh_4", "business_id": "syn3_tiembanh", "question": "món nào có doanh thu cao nhất từ đầu năm vậy", "as_of_date": "2026-06-30"}
+{"id": "q_s3_tiembanh_5", "business_id": "syn3_tiembanh", "question": "nhóm bánh kem chiếm bao nhiêu % dthu tháng 5?", "as_of_date": "2026-06-30"}
+{"id": "q_s3_tiembanh_6", "business_id": "syn3_tiembanh", "question": "dthu th 6 so với th 5 tăng giảm bao nhiêu % z", "as_of_date": "2026-06-30"}
+{"id": "q_s3_tiembanh_7", "business_id": "syn3_tiembanh", "question": "hôm nay còn bao nhiêu đơn đã đặt mà chưa lấy bánh vậy", "as_of_date": "2026-06-30"}
+{"id": "q_s3_tiembanh_8", "business_id": "syn3_tiembanh", "question": "tính tổng số tiền còn phải thu khi khách tới lấy của các đơn chưa lấy hôm nay", "as_of_date": "2026-06-30"}
+{"id": "q_s3_tiembanh_9", "business_id": "syn3_tiembanh", "question": "tháng 5 tiền bột mì với nguyên liệu nhập hết bao nhiêu shop?", "as_of_date": "2026-06-30"}
+{"id": "q_s3_quanan_1", "business_id": "syn3_quanan", "question": "thang 4 quan thu duoc bao nhieu tien (dthu) vay", "as_of_date": "2026-06-30"}
+{"id": "q_s3_quanan_2", "business_id": "syn3_quanan", "question": "từ đầu năm tới nay quán có bán được bao nhiêu ngày vậy", "as_of_date": "2026-06-30"}
+{"id": "q_s3_quanan_3", "business_id": "syn3_quanan", "question": "3 bàn có dthu cao nhất tháng 6 là bàn nào, xếp từ cao xuống thấp", "as_of_date": "2026-06-30"}
+{"id": "q_s3_quanan_4", "business_id": "syn3_quanan", "question": "nhân viên thu ngân nào thu nhiều tiền nhất tháng 5 z", "as_of_date": "2026-06-30"}
+{"id": "q_s3_quanan_5", "business_id": "syn3_quanan", "question": "ca tối chiếm bao nhiêu % dthu tháng 5 vậy", "as_of_date": "2026-06-30"}
+{"id": "q_s3_quanan_6", "business_id": "syn3_quanan", "question": "số khách tháng 5 so với tháng 4 tăng giảm bnhiu % z", "as_of_date": "2026-06-30"}
+{"id": "q_s3_quanan_7", "business_id": "syn3_quanan", "question": "hôm nay lúc 19h30 có bao nhiêu bàn đang có khách vậy", "as_of_date": "2026-06-30"}
+{"id": "q_s3_quanan_8", "business_id": "syn3_quanan", "question": "dthu bình quân mỗi khách tháng 5 là bao nhiêu đồng", "as_of_date": "2026-06-30"}
+{"id": "q_s3_quanan_9", "business_id": "syn3_quanan", "question": "tháng 5 món nào bán chạy nhất vậy", "as_of_date": "2026-06-30"}
+{"id": "q_s3_xuongmay_1", "business_id": "syn3_xuongmay", "question": "tháng 4 tổng tiền công khoán cả xưởng là bao nhiêu vậy", "as_of_date": "2026-06-30"}
+{"id": "q_s3_xuongmay_2", "business_id": "syn3_xuongmay", "question": "th 5 có bnhiu dòng ghi sản lượng (ko tính huỷ) z", "as_of_date": "2026-06-30"}
+{"id": "q_s3_xuongmay_3", "business_id": "syn3_xuongmay", "question": "tuần trước có bao nhiêu thợ đi làm (có ghi sản lượng) vậy", "as_of_date": "2026-06-30"}
+{"id": "q_s3_xuongmay_4", "business_id": "syn3_xuongmay", "question": "3 thợ lãnh nhiều tiền công nhất tháng 5 là ai, xếp từ cao xuống thấp", "as_of_date": "2026-06-30"}
+{"id": "q_s3_xuongmay_5", "business_id": "syn3_xuongmay", "question": "từ đầu năm mã hàng nào có tổng số cái đạt nhiều nhất", "as_of_date": "2026-06-30"}
+{"id": "q_s3_xuongmay_6", "business_id": "syn3_xuongmay", "question": "tỉ lệ hàng lỗi tháng 5 là bao nhiêu %", "as_of_date": "2026-06-30"}
+{"id": "q_s3_xuongmay_7", "business_id": "syn3_xuongmay", "question": "tiền công khoán tháng 5 so với tháng 4 tăng giảm bnhiu % vậy", "as_of_date": "2026-06-30"}
+{"id": "q_s3_xuongmay_8", "business_id": "syn3_xuongmay", "question": "chị Hoa tháng 5 lãnh bao nhiêu tiền công z", "as_of_date": "2026-06-30"}
+{"id": "q_s3_xuongmay_9", "business_id": "syn3_xuongmay", "question": "tháng 5 xưởng dùng hết bao nhiêu mét vải vậy", "as_of_date": "2026-06-30"}
+{"id": "q_s3_vexe_1", "business_id": "syn3_vexe", "question": "tháng 4 đại lý bán vé được bao nhiêu tiền (dthu) vậy", "as_of_date": "2026-06-30"}
+{"id": "q_s3_vexe_2", "business_id": "syn3_vexe", "question": "th 5 có bnhiu phiếu vé bán ra (ko tính huỷ) z", "as_of_date": "2026-06-30"}
+{"id": "q_s3_vexe_3", "business_id": "syn3_vexe", "question": "3 tuyến bán nhiều ghế nhất từ đầu năm là tuyến nào, xếp từ nhiều xuống ít", "as_of_date": "2026-06-30"}
+{"id": "q_s3_vexe_4", "business_id": "syn3_vexe", "question": "tháng 6 nhân viên nào bán doanh thu cao nhất vậy", "as_of_date": "2026-06-30"}
+{"id": "q_s3_vexe_5", "business_id": "syn3_vexe", "question": "tuyến Sài Gòn - Đà Lạt chiếm bao nhiêu % dthu tháng 5?", "as_of_date": "2026-06-30"}
+{"id": "q_s3_vexe_6", "business_id": "syn3_vexe", "question": "số ghế bán tháng 5 so với tháng 4 tăng giảm bnhiu % z", "as_of_date": "2026-06-30"}
+{"id": "q_s3_vexe_7", "business_id": "syn3_vexe", "question": "hôm nay có bao nhiêu ghế đã bán mà xe chưa chạy vậy", "as_of_date": "2026-06-30"}
+{"id": "q_s3_vexe_8", "business_id": "syn3_vexe", "question": "tháng 6 đại lý được hưởng bao nhiêu tiền hoa hồng vậy", "as_of_date": "2026-06-30"}
+{"id": "q_s3_vexe_9", "business_id": "syn3_vexe", "question": "tuyến nào hay bị xe chạy trễ nhất vậy?", "as_of_date": "2026-06-30"}
+{"id": "q_s3_nongsan_1", "business_id": "syn3_nongsan", "question": "tháng 5 đại lý bán được bao nhiêu tiền hàng vậy shop", "as_of_date": "2026-06-30"}
+{"id": "q_s3_nongsan_2", "business_id": "syn3_nongsan", "question": "tuần trước có bnhiu khách mua hàng z", "as_of_date": "2026-06-30"}
+{"id": "q_s3_nongsan_3", "business_id": "syn3_nongsan", "question": "3 khách mua nhiều tiền nhất từ đầu năm là ai, xếp từ cao xuống thấp", "as_of_date": "2026-06-30"}
+{"id": "q_s3_nongsan_4", "business_id": "syn3_nongsan", "question": "tháng 4 mặt hàng nào có dthu cao nhất vậy", "as_of_date": "2026-06-30"}
+{"id": "q_s3_nongsan_5", "business_id": "syn3_nongsan", "question": "thuốc BVTV chiếm bao nhiêu % dthu tháng 5?", "as_of_date": "2026-06-30"}
+{"id": "q_s3_nongsan_6", "business_id": "syn3_nongsan", "question": "dthu tháng 5 so với tháng 4 tăng giảm bnhiu % z", "as_of_date": "2026-06-30"}
+{"id": "q_s3_nongsan_7", "business_id": "syn3_nongsan", "question": "hôm nay chú Ba còn nợ shop bao nhiêu tiền vậy", "as_of_date": "2026-06-30"}
+{"id": "q_s3_nongsan_8", "business_id": "syn3_nongsan", "question": "tháng 3 bán được bao nhiêu kg hàng vậy", "as_of_date": "2026-06-30"}
+{"id": "q_s3_nongsan_9", "business_id": "syn3_nongsan", "question": "tháng 5 tiền nhập phân từ công ty là bao nhiêu shop?", "as_of_date": "2026-06-30"}

@@ -1,0 +1,192 @@
+﻿Mã hàng,Tên hàng,Nhóm,ĐV cơ bản,Giá bán lẻ
+SP001,Coca Cola 330ml,Nước ngọt,lon,8500
+SP002,Coca Cola 455ml,Nước ngọt,chai,10500
+SP003,Coca Cola 1.5L,Nước ngọt,chai,16500
+SP004,Pepsi 330ml,Nước ngọt,lon,8000
+SP005,Pepsi 455ml,Nước ngọt,chai,10000
+SP006,Pepsi 1.5L,Nước ngọt,chai,19500
+SP007,Sting dâu 330ml,Nước ngọt,lon,8000
+SP008,Sting dâu 455ml,Nước ngọt,chai,11500
+SP009,Sting dâu 1.5L,Nước ngọt,chai,16000
+SP010,Sting vàng 330ml,Nước ngọt,lon,8000
+SP011,Sting vàng 455ml,Nước ngọt,chai,11500
+SP012,Sting vàng 1.5L,Nước ngọt,chai,20500
+SP013,7Up 330ml,Nước ngọt,lon,8000
+SP014,7Up 455ml,Nước ngọt,chai,11500
+SP015,7Up 1.5L,Nước ngọt,chai,17500
+SP016,Mirinda cam 330ml,Nước ngọt,lon,10000
+SP017,Mirinda cam 455ml,Nước ngọt,chai,11500
+SP018,Mirinda cam 1.5L,Nước ngọt,chai,16000
+SP019,Number 1 330ml,Nước ngọt,lon,9000
+SP020,Number 1 455ml,Nước ngọt,chai,12000
+SP021,Number 1 1.5L,Nước ngọt,chai,20000
+SP022,Revive chanh muối 330ml,Nước ngọt,lon,9000
+SP023,Revive chanh muối 455ml,Nước ngọt,chai,10500
+SP024,Revive chanh muối 1.5L,Nước ngọt,chai,18000
+SP025,C2 đào 330ml,Nước ngọt,lon,10000
+SP026,C2 đào 455ml,Nước ngọt,chai,10500
+SP027,C2 đào 1.5L,Nước ngọt,chai,19000
+SP028,Trà xanh 0 độ 330ml,Nước ngọt,lon,9000
+SP029,Trà xanh 0 độ 455ml,Nước ngọt,chai,10000
+SP030,Trà xanh 0 độ 1.5L,Nước ngọt,chai,16500
+SP031,Fanta cam 330ml,Nước ngọt,lon,8500
+SP032,Fanta cam 455ml,Nước ngọt,chai,10500
+SP033,Fanta cam 1.5L,Nước ngọt,chai,16000
+SP034,Trà Ô Long Tea Plus 330ml,Nước ngọt,lon,8500
+SP035,Trà Ô Long Tea Plus 455ml,Nước ngọt,chai,9500
+SP036,Trà Ô Long Tea Plus 1.5L,Nước ngọt,chai,18000
+SP037,Aquafina 500ml,Nước suối,chai,5000
+SP038,Aquafina 1.5L,Nước suối,chai,10000
+SP039,Lavie 500ml,Nước suối,chai,6000
+SP040,Lavie 1.5L,Nước suối,chai,10500
+SP041,Dasani 500ml,Nước suối,chai,5500
+SP042,Dasani 1.5L,Nước suối,chai,10000
+SP043,Vĩnh Hảo 500ml,Nước suối,chai,5500
+SP044,Vĩnh Hảo 1.5L,Nước suối,chai,11000
+SP045,Satori 500ml,Nước suối,chai,5000
+SP046,Satori 1.5L,Nước suối,chai,10000
+SP047,Bia Tiger lon 330ml,Bia,lon,14000
+SP048,Bia Tiger chai 355ml,Bia,chai,20000
+SP049,Bia Heineken lon 330ml,Bia,lon,17500
+SP050,Bia Heineken chai 355ml,Bia,chai,19500
+SP051,Bia Saigon Special lon 330ml,Bia,lon,19000
+SP052,Bia Saigon Special chai 355ml,Bia,chai,16500
+SP053,Bia Saigon Lager lon 330ml,Bia,lon,19500
+SP054,Bia Saigon Lager chai 355ml,Bia,chai,20000
+SP055,Bia 333 lon 330ml,Bia,lon,23000
+SP056,Bia 333 chai 355ml,Bia,chai,17500
+SP057,Bia Larue lon 330ml,Bia,lon,16000
+SP058,Bia Larue chai 355ml,Bia,chai,14500
+SP059,Bia Huda lon 330ml,Bia,lon,22500
+SP060,Bia Huda chai 355ml,Bia,chai,21500
+SP061,Bia Hà Nội lon 330ml,Bia,lon,15000
+SP062,Bia Hà Nội chai 355ml,Bia,chai,14000
+SP063,Bia Sapporo lon 330ml,Bia,lon,17000
+SP064,Bia Sapporo chai 355ml,Bia,chai,18000
+SP065,Mì Hảo Hảo tôm chua cay,Mì gói,gói,4000
+SP066,Mì Hảo Hảo sa tế hành,Mì gói,gói,4500
+SP067,Mì Hảo Hảo thịt bằm,Mì gói,gói,6000
+SP068,Mì Omachi sườn hầm,Mì gói,gói,5000
+SP069,Mì Omachi bò hầm,Mì gói,gói,6000
+SP070,Mì Omachi tôm,Mì gói,gói,4500
+SP071,Mì Kokomi tôm,Mì gói,gói,4000
+SP072,Mì Kokomi gà,Mì gói,gói,5500
+SP073,Mì 3 Miền tôm hùm,Mì gói,gói,5500
+SP074,Mì 3 Miền gà,Mì gói,gói,4500
+SP075,Mì Gấu Đỏ lẩu Thái,Mì gói,gói,5500
+SP076,Mì Gấu Đỏ bò,Mì gói,gói,5000
+SP077,Mì Cung Đình bò,Mì gói,gói,5000
+SP078,Mì Cung Đình gà,Mì gói,gói,5000
+SP079,Mì Modern lẩu Thái,Mì gói,gói,4500
+SP080,Mì Modern gà,Mì gói,gói,6000
+SP081,Mì Siêu Ngon sườn,Mì gói,gói,4000
+SP082,Mì Siêu Ngon tôm,Mì gói,gói,5000
+SP083,Mì Lề Mề gà,Mì gói,gói,4000
+SP084,Mì Lề Mề bò,Mì gói,gói,5000
+SP085,Mì Mikochi tôm,Mì gói,gói,5000
+SP086,Mì Mikochi bò,Mì gói,gói,4500
+SP087,Sữa tươi Vinamilk 180ml có đường,Sữa,hộp,8000
+SP088,Sữa tươi Vinamilk 180ml không đường,Sữa,hộp,7500
+SP089,Sữa tươi Vinamilk 180ml socola,Sữa,hộp,7000
+SP090,Sữa tươi Vinamilk 180ml dâu,Sữa,hộp,6000
+SP091,Sữa tươi Vinamilk 180ml ít đường,Sữa,hộp,5500
+SP092,Sữa TH true MILK 180ml có đường,Sữa,hộp,5000
+SP093,Sữa TH true MILK 180ml không đường,Sữa,hộp,6000
+SP094,Sữa TH true MILK 180ml socola,Sữa,hộp,5000
+SP095,Sữa TH true MILK 180ml dâu,Sữa,hộp,6000
+SP096,Sữa Dutch Lady 110ml có đường,Sữa,hộp,5000
+SP097,Sữa Dutch Lady 110ml dâu,Sữa,hộp,7500
+SP098,Sữa Dutch Lady 110ml socola,Sữa,hộp,5500
+SP099,Sữa chua Vinamilk có đường,Sữa,hộp,6500
+SP100,Sữa chua Vinamilk nha đam,Sữa,hộp,6000
+SP101,Sữa chua Vinamilk dâu,Sữa,hộp,6000
+SP102,Nước mắm Chinsu 500ml,Gia vị,chai,26500
+SP103,Nước mắm Chinsu 750ml,Gia vị,chai,50500
+SP104,Nước mắm Nam Ngư 500ml,Gia vị,chai,27000
+SP105,Nước mắm Nam Ngư 750ml,Gia vị,chai,40500
+SP106,Nước mắm Hảo Hạng 500ml,Gia vị,chai,41000
+SP107,Nước mắm Hảo Hạng 750ml,Gia vị,chai,40000
+SP108,Nước mắm Phú Quốc 500ml,Gia vị,chai,26000
+SP109,Nước mắm Phú Quốc 750ml,Gia vị,chai,50500
+SP110,Dầu ăn Tường An 1L,Gia vị,chai,46000
+SP111,Dầu ăn Tường An 2L,Gia vị,chai,90000
+SP112,Dầu ăn Simply 1L,Gia vị,chai,55000
+SP113,Dầu ăn Simply 2L,Gia vị,chai,107000
+SP114,Dầu ăn Neptune 1L,Gia vị,chai,46000
+SP115,Dầu ăn Neptune 2L,Gia vị,chai,109000
+SP116,Dầu ăn Cái Lân 1L,Gia vị,chai,51000
+SP117,Dầu ăn Cái Lân 2L,Gia vị,chai,108000
+SP118,Đường Biên Hoà 1kg,Gia vị,gói,23500
+SP119,Muối I-ốt 500g,Gia vị,gói,6000
+SP120,Bột ngọt Ajinomoto 400g,Gia vị,gói,33500
+SP121,Hạt nêm Knorr 400g,Gia vị,gói,39500
+SP122,Tương ớt Chinsu 250g,Gia vị,gói,14000
+SP123,Tương cà Cholimex 250g,Gia vị,gói,12500
+SP124,Tiêu xay 50g,Gia vị,gói,17500
+SP125,Bột canh Hải Châu 200g,Gia vị,gói,9000
+SP126,Giấm gạo 500ml,Gia vị,gói,12000
+SP127,Bột nghệ 100g,Gia vị,gói,15000
+SP128,Nước tương Maggi 300ml,Gia vị,gói,19000
+SP129,Sa tế Cholimex 100g,Gia vị,gói,15500
+SP130,Oishi tôm cay,Bánh kẹo,gói,5500
+SP131,Oishi bắp ngọt,Bánh kẹo,gói,8000
+SP132,Oishi hành,Bánh kẹo,gói,4500
+SP133,Oishi phô mai,Bánh kẹo,gói,10500
+SP134,Oishi rong biển,Bánh kẹo,gói,5500
+SP135,Poca tôm cay,Bánh kẹo,gói,7500
+SP136,Poca bắp ngọt,Bánh kẹo,gói,7500
+SP137,Poca hành,Bánh kẹo,gói,10000
+SP138,Poca phô mai,Bánh kẹo,gói,7000
+SP139,Poca rong biển,Bánh kẹo,gói,11000
+SP140,Lay's tôm cay,Bánh kẹo,gói,11000
+SP141,Lay's bắp ngọt,Bánh kẹo,gói,10000
+SP142,Lay's hành,Bánh kẹo,gói,6000
+SP143,Lay's phô mai,Bánh kẹo,gói,10500
+SP144,Lay's rong biển,Bánh kẹo,gói,5500
+SP145,Swing tôm cay,Bánh kẹo,gói,6000
+SP146,Swing bắp ngọt,Bánh kẹo,gói,6500
+SP147,Swing hành,Bánh kẹo,gói,8000
+SP148,Swing phô mai,Bánh kẹo,gói,8000
+SP149,Swing rong biển,Bánh kẹo,gói,9500
+SP150,Snack Ostar tôm cay,Bánh kẹo,gói,5500
+SP151,Snack Ostar bắp ngọt,Bánh kẹo,gói,10000
+SP152,Snack Ostar hành,Bánh kẹo,gói,6500
+SP153,Snack Ostar phô mai,Bánh kẹo,gói,8000
+SP154,Snack Ostar rong biển,Bánh kẹo,gói,8000
+SP155,Bim bim Lorenza tôm cay,Bánh kẹo,gói,8500
+SP156,Bim bim Lorenza bắp ngọt,Bánh kẹo,gói,8000
+SP157,Bim bim Lorenza hành,Bánh kẹo,gói,8500
+SP158,Bim bim Lorenza phô mai,Bánh kẹo,gói,8000
+SP159,Bim bim Lorenza rong biển,Bánh kẹo,gói,5500
+SP160,Bánh Cosy,Bánh kẹo,gói,24000
+SP161,Bánh Oreo,Bánh kẹo,gói,18500
+SP162,Bánh AFC,Bánh kẹo,gói,15500
+SP163,Bánh Solite,Bánh kẹo,gói,12000
+SP164,Bánh Hura,Bánh kẹo,gói,14500
+SP165,Bánh Choco Pie,Bánh kẹo,gói,14500
+SP166,Bánh Kinh Đô,Bánh kẹo,gói,17000
+SP167,Bánh Richeese,Bánh kẹo,gói,25000
+SP168,Kẹo Alpenliebe,Bánh kẹo,gói,14000
+SP169,Kẹo Halls,Bánh kẹo,gói,10500
+SP170,Kẹo Mentos,Bánh kẹo,gói,15000
+SP171,Kẹo dẻo Haribo,Bánh kẹo,gói,11000
+SP172,Bột giặt Omo 400g,Đồ dùng,cái,27000
+SP173,Bột giặt Omo 800g,Đồ dùng,cái,50500
+SP174,Nước rửa chén Sunlight 750ml,Đồ dùng,cái,38000
+SP175,Nước xả Comfort 800ml,Đồ dùng,cái,52500
+SP176,Xà bông Lifebuoy 90g,Đồ dùng,cái,10500
+SP177,Dầu gội Clear 340g,Đồ dùng,cái,102500
+SP178,Dầu gội Sunsilk 320g,Đồ dùng,cái,81000
+SP179,Kem đánh răng P/S 200g,Đồ dùng,cái,30500
+SP180,Kem đánh răng Close Up 140g,Đồ dùng,cái,28500
+SP181,Khăn giấy Pulppy,Đồ dùng,cái,23000
+SP182,Giấy vệ sinh Pulppy 10 cuộn,Đồ dùng,cái,50000
+SP183,Bao rác lớn,Đồ dùng,cái,18500
+SP184,Nước lau sàn Sunlight 1L,Đồ dùng,cái,40000
+SP185,Nước tẩy Javel 500ml,Đồ dùng,cái,15000
+SP186,Bàn chải Colgate,Đồ dùng,cái,15500
+SP187,Băng vệ sinh Diana,Đồ dùng,cái,24000
+SP188,Xà bông Dove 90g,Đồ dùng,cái,25000
+SP189,Sữa tắm Lifebuoy 400g,Đồ dùng,cái,77000
+SP190,Bột giặt Aba 800g,Đồ dùng,cái,39500
+SP191,Nước rửa tay Lifebuoy 180g,Đồ dùng,cái,30500

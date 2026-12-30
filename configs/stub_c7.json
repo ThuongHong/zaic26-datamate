@@ -1,0 +1,1 @@
+{"backend": "echo", "model": "stub", "max_turns": 3, "arms": [{"name": "P-ornith", "thinking": true, "fewshot": "template", "samples": 3, "rescue": [4, 7]}], "g3": false, "expr": true}

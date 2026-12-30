@@ -1,0 +1,26 @@
+{
+ "backend": "vllm",
+ "model": "/code/models/Ornith-1.5-9B",
+ "revision": "489cb97981b8654bcfcf30ce1f94ed1b62e07b53",
+ "tp": 1,
+ "dtype": "half",
+ "quantization": null,
+ "seed": 0,
+ "vllm_spec": "vllm==0.32.0",
+ "engine_kwargs": {
+  "limit_mm_per_prompt": {
+   "image": 0,
+   "video": 0
+  },
+  "enable_prefix_caching": true,
+  "max_num_seqs": 64,
+  "attention_backend": "TRITON_ATTN"
+ },
+ "max_model_len": 65536,
+ "max_tokens": 8192,
+ "temperature": 0.6,
+ "top_p": 0.95,
+ "top_k": 20,
+ "enable_thinking": true,
+ "gpu_memory_utilization": 0.85
+}

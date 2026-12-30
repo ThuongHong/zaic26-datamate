@@ -1,0 +1,47 @@
+# Qwen3.5-9B fine-tune stack research (read-only web research, 2026-10-30)
+Method: WebFetch/WebSearch (summarised by a small model; quotes are second-hand). Anything marked UNVERIFIED was not confirmed.
+
+## 1. Architecture
+- Dense hybrid, NOT MoE. 32 layers = 8 x (3 Gated DeltaNet linear-attn + 1 gated full-attn), FFN dense (inter 12288), hidden 4096, vocab 248320, max_pos 262144, dtype bf16, 1 MTP layer. https://huggingface.co/Qwen/Qwen3.5-9B/raw/main/config.json (fetched 2026-10-30). (The model card text says "sparse MoE" in highlights but lists a dense FFN: card is inconsistent; config is authoritative.)
+- GDN: 16 QK heads / 32 V heads, dim 128, conv kernel 4, mamba_ssm_dtype float32. Full attn: 16 Q / 4 KV heads, head_dim 256, output gate, partial rotary 0.25.
+- Vision tower present (arch `Qwen3_5ForConditionalGeneration`, vision depth 27). Text-only SFT still loads it unless you load the text sub-model. https://huggingface.co/Qwen/Qwen3.5-9B
+- Context 262,144 native (YaRN to ~1.01M). Licence Apache-2.0. Released Feb 2026 (card citation; exact day not given).
+- Thinking ON by default; `enable_thinking=False` via chat_template_kwargs gives non-thinking; /think,/nothink soft switches not supported. Same card.
+- Kernel/T4 implications:
+  - GDN uses flash-linear-attention (fla) + causal-conv1d; without them transformers falls back to a pure-torch fp32 chunk loop, "much slower": 1.22 s vs 0.70 s/step with fla on 8xB200 (Qwen3.5-9B). https://github.com/huggingface/transformers/issues/48718 (closed 2026-10-29).
+  - Unsloth: "Training may be slower ... custom Mamba Triton kernels. Compiling those kernels can take longer than normal, especially on T4." https://unsloth.ai/docs/models/qwen3.5/fine-tune
+  - fp16 stability on T4: NOT documented anywhere I found. Model is bf16-native, GDN state kept fp32. UNVERIFIED -> must smoke test (NaN/inf loss).
+  - LoRA targets: must include GDN projections (in_proj_qkv, in_proj_z, in_proj_b, in_proj_a, out_proj) plus q/k/v/o and gate/up/down, else 24/32 layers get no adapter. Source: community devlog https://stardance.hackclub.com/projects/41417/devlogs/31229 ; Axolotl PR #3554 "Qwen3.5 config updates to target gate/up/down" https://github.com/axolotl-ai-cloud/axolotl/pull/3554 (merged 2026-04-01).
+
+## 2. Training libraries
+- Unsloth (PyPI 2026.10.11; requires torch<2.15, transformers<=5.17.0, trl<=1.15.0, peft>=0.18, bnb>=0.45.5 !=0.46.0,!=0.48.0, Python <3.15). https://pypi.org/pypi/unsloth/json  -> torch 2.13 / transformers 5.16.1 / Py3.13 inside pins.
+  - Qwen3.5 supported (0.8B..397B), needs transformers v5. Docs: bf16 LoRA 9B ~22 GB VRAM; "NOT recommended to do QLoRA (4-bit) on Qwen3.5 (dense or MoE)" due to larger-than-normal quantisation difference (doc code uses load_in_4bit=False, load_in_16bit=True). No 9B QLoRA VRAM figure, no fp16 statement, no T4 throughput. https://unsloth.ai/docs/models/qwen3.5/fine-tune
+  - bf16 LoRA 22 GB > 16 GB T4 -> single T4 can't hold 16-bit 9B (18 GB weights alone); would need 4-bit (against Unsloth advice) or model split over 2 T4 (device_map). (my arithmetic, 9B x 2 B)
+  - Multi-GPU: only via accelerate/DDP/torchrun/device_map="balanced", "official support soon", manual setup; 2xT4 not mentioned. https://unsloth.ai/docs/basics/multi-gpu-training-with-unsloth
+  - Issues seen: #5441 Qwen3.5 loss_function not patched -> fp32 logit upcast OOM (closed 2026-10-28) https://github.com/unslothai/unsloth/issues/5441 ; #12051 context-parallel unsupported for GDN (closed) ; #15405 Qwen3.5-2B QLoRA resume on Kaggle 2xT4 (closed) shows QLoRA Qwen3.5 on Kaggle T4 has been run by someone. PR #16104/#16102 (open): saved tokenizer class/truncation bugs affecting vLLM loading of merged models, relevant to merge step.
+- TRL SFTTrainer + PEFT + bnb: Qwen3.5 works via Unsloth's TRL recipe; TRL's own Qwen3.5 docs UNVERIFIED. PEFT has Qwen3.5 activity (PR #3712 pure-torch delta-rule fallback slowness on Qwen3.8-27B). bitsandbytes 0.50.2 on PyPI, py>=3.10, classifiers to 3.14, "SM75+ recommended". https://pypi.org/pypi/bitsandbytes/json . Wheel tags for 0.50.2 not seen; older ones are py3-none.
+- LLaMA-Factory: Qwen's own LLaMA-Factory page is stale (Qwen2.5, template `qwen`, lr 5e-6 example). template.py (first 100k chars) has `qwen3`, `qwen3_nothink`, no visible `qwen3_5`; last 16k chars unread. UNVERIFIED whether qwen3_5 exists. https://raw.githubusercontent.com/hiyouga/LLaMA-Factory/main/src/llamafactory/data/template.py
+- Axolotl: Qwen3.5 supported since ~2026-03 (issue #3434 closed 2026-03-19). Issues: #3972 monkeypatch reads layer_type but transformers 5.14.1 uses block_type (closed 2026-09-04); #3724 chat template drops reasoning for inline <think> turns (closed 2026-06-15); #3600 merged LoRA vision model returned empty text (closed 2026-06-15). https://github.com/axolotl-ai-cloud/axolotl/issues/3724 etc.
+- Qwen README recommends Unsloth, Swift (ms-swift), LLaMA-Factory; no hyperparameters. https://raw.githubusercontent.com/QwenLM/Qwen3.5/main/README.md
+- QLoRA 9B @ 8k memory, GC, T4 tokens/s: no documented numbers found. UNVERIFIED. (4-bit weights ~5-6 GB; activations at 8k with GC are the unknown.)
+
+## 3. Serving
+- vLLM 0.32.0 released 2026-10-18 (Python 3.11-3.14; notes: Qwen3.5 YaRN fix #59853; PEFT rank_pattern/alpha_pattern applied, unsupported features rejected #59801/#60225). https://api.github.com/repos/vllm-project/vllm/releases
+- LoRA class support: `Qwen3_5ForConditionalGeneration(Qwen3VLForConditionalGeneration, IsHybrid)`; Qwen3VL bases include `SupportsLoRA` (main branch source), and Qwen3_5 has packed mapping in_proj_qkvz->[in_proj_qkv,in_proj_z], in_proj_ba->[in_proj_b,in_proj_a]. https://raw.githubusercontent.com/vllm-project/vllm/main/vllm/model_executor/models/qwen3_5.py , .../qwen3_vl.py. => class-level LoRA enabled, but whether GDN projections actually accept LoRA deltas at runtime: UNVERIFIED (no issue found either way; v0.20.2 docs reportedly had update_packed_mapping for LoRA; absent in main/0.32 docs I fetched). vLLM LoRA docs say nothing on hybrid models. https://docs.vllm.ai/en/latest/features/lora/ ; use --max-lora-rank >= your rank.
+- Merge: peft merge_and_unload on an fp16/bf16 base is the safe path. PEFT docs: merging into a quantised base dequantises, adds, requantises (rounding error); so merge into a freshly loaded 16-bit base, not the 4-bit model. https://huggingface.co/docs/peft/main/en/developer_guides/quantization. Unsloth: save_pretrained_merged(save_method="merged_16bit"). Train-vs-merge numerics difference (adapter trained on NF4 base, merged on fp16) = UNVERIFIED for this model.
+- Template: chat_template.jinja keeps `<think>..</think>` only for assistant turns after the last user query; earlier history is stripped; generation prompt adds `<think>\n` (thinking) or `<think>\n\n</think>\n\n` (enable_thinking=false). https://huggingface.co/Qwen/Qwen3.5-9B/raw/main/chat_template.jinja . Always copy tokenizer + chat_template.jinja from the base revision; Unsloth warns wrong template/EOS is the usual cause of degraded exports. Axolotl #3724 shows templating of inline <think> has been buggy.
+
+## 4. Qwen's own fine-tune guidance
+- Not found: Qwen card/README give NO learning rate, no loss-masking, no thinking-target rule for SFT. Card only says (inference) drop thinking from multi-turn history. Unsloth: if you want to keep reasoning, mix reasoning and direct examples, "keep at least 75% reasoning" examples. LR not stated in Unsloth doc. All of this is UNVERIFIED as "Qwen official"; defaults must be chosen by us (pilot).
+- Implication from the template: SFT target for a thinking-mode final turn is `<think>\n{reasoning}\n</think>\n\n{answer}`; prompt side ends at `<|im_start|>assistant\n<think>\n` (or the empty-think form for non-thinking). Mask loss on prompt tokens (standard; no Qwen statement).
+
+## 5. Kaggle
+- No source found stating Unsloth/bnb install status on Kaggle's current image with Py3.13 / torch 2.13. Dependency pins above are compatible on paper (unsloth torch<2.15, Py<3.15; bnb py>=3.10). Unsloth issue #15405 and #14439 reporters ran Unsloth on Kaggle 2xT4 (dates Oct 2026) -> it works there for some models. fla / causal-conv1d wheel availability for torch 2.13 + py3.13 + sm75: UNVERIFIED (causal-conv1d often needs source build; fla is pure Triton, T4 sm75 Triton support OK but unverified for GDN kernels).
+
+## 6. Gaps / 30-min Kaggle smoke test (check in order)
+1. `pip install` / import: unsloth (or trl+peft+bnb), fla (flash-linear-attention), causal-conv1d; confirm transformers does NOT print the "fast path not available" fallback warning; note build time.
+2. Load Qwen3.5-9B 4-bit NF4 with fp16 compute (bnb_4bit_compute_dtype=float16) on 1 T4; print VRAM. Also try 2-T4 device_map split of fp16 weights (~18 GB) to see if LoRA on 16-bit is feasible.
+3. Forward+backward 10 steps on 8k-token real example, gradient checkpointing on: loss finite? (fp16 NaN/inf is the main risk), peak VRAM, s/step, tokens/s; compare fla vs torch fallback.
+4. LoRA targets list includes GDN in_proj_*/out_proj; check trainable-param count.
+5. Save adapter -> merge into fresh fp16 base -> save with tokenizer/chat_template -> vLLM 0.32 load on Kaggle T4 (fp16, enforce Triton path) and compare logits/greedy output vs peft model; also try `--enable-lora` with the raw adapter to see if GDN LoRA works.
+6. Render one training example through chat_template with/without thinking; verify masks cover only the assistant target and tokens match what vLLM generates at inference.

@@ -1,0 +1,54 @@
+{"id": "q_s4_nhaccu_1", "type": "number", "answer": 62590000, "alias": []}
+{"id": "q_s4_nhaccu_2", "type": "date", "answer": "2026-05-03", "alias": []}
+{"id": "q_s4_nhaccu_3", "type": "number", "answer": 1740000, "alias": []}
+{"id": "q_s4_nhaccu_4", "type": "list", "answer": ["Piano điện Casio CDP-S110", "Guitar acoustic Enya EA-X1", "Organ Casio CT-S300"], "alias": []}
+{"id": "q_s4_nhaccu_5", "type": "boolean", "answer": true, "alias": []}
+{"id": "q_s4_nhaccu_6", "type": "percent", "answer": 24.61, "alias": []}
+{"id": "q_s4_nhaccu_7", "type": "number", "answer": 8, "alias": []}
+{"id": "q_s4_nhaccu_8", "type": "number", "answer": 53427000, "alias": []}
+{"id": "q_s4_nhaccu_9", "type": "unanswerable", "answer": null, "alias": [], "reason": "Dữ liệu không ghi tồn kho nên không trả lời được."}
+{"id": "q_s4_taphoa_1", "type": "number", "answer": 56230000, "alias": []}
+{"id": "q_s4_taphoa_2", "type": "number", "answer": 37, "alias": []}
+{"id": "q_s4_taphoa_3", "type": "list", "answer": ["Mì Cung Đình bò", "Bánh Choco Pie", "Lay's tôm cay"], "alias": []}
+{"id": "q_s4_taphoa_4", "type": "date", "answer": "2026-04-26", "alias": []}
+{"id": "q_s4_taphoa_5", "type": "string", "answer": "Thứ Bảy", "alias": []}
+{"id": "q_s4_taphoa_6", "type": "number", "answer": 3285500, "alias": []}
+{"id": "q_s4_taphoa_7", "type": "boolean", "answer": true, "alias": []}
+{"id": "q_s4_taphoa_8", "type": "percent", "answer": 8.72, "alias": []}
+{"id": "q_s4_taphoa_9", "type": "unanswerable", "answer": null, "alias": [], "reason": "Dữ liệu không ghi tồn kho nên không trả lời được."}
+{"id": "q_s4_trasua_1", "type": "number", "answer": 14836000, "alias": []}
+{"id": "q_s4_trasua_2", "type": "number", "answer": 3209600, "alias": []}
+{"id": "q_s4_trasua_3", "type": "number", "answer": 9, "alias": []}
+{"id": "q_s4_trasua_4", "type": "list", "answer": ["Cà phê sữa đá", "Trà sữa matcha", "Trà sữa trân châu đường đen"], "alias": []}
+{"id": "q_s4_trasua_5", "type": "string", "answer": "Tại quán", "alias": []}
+{"id": "q_s4_trasua_6", "type": "percent", "answer": 40.89, "alias": []}
+{"id": "q_s4_trasua_7", "type": "boolean", "answer": false, "alias": []}
+{"id": "q_s4_trasua_8", "type": "date", "answer": "2026-06-07", "alias": []}
+{"id": "q_s4_trasua_9", "type": "unanswerable", "answer": null, "alias": [], "reason": "Dữ liệu không ghi chi phí nguyên liệu nên không trả lời được."}
+{"id": "q_s4_dienmay_1", "type": "number", "answer": 442580000, "alias": []}
+{"id": "q_s4_dienmay_2", "type": "percent", "answer": 38.49, "alias": []}
+{"id": "q_s4_dienmay_3", "type": "boolean", "answer": true, "alias": []}
+{"id": "q_s4_dienmay_4", "type": "list", "answer": ["Tivi Samsung 43 inch", "Nồi cơm điện Sharp 1.8L", "Máy lạnh Daikin 1HP"], "alias": []}
+{"id": "q_s4_dienmay_5", "type": "date", "answer": "2026-06-04", "alias": []}
+{"id": "q_s4_dienmay_6", "type": "string", "answer": "Nguyễn Văn Phú", "alias": ["Phú", "A.Phú", "a Phú"]}
+{"id": "q_s4_dienmay_7", "type": "number", "answer": 80850000, "alias": []}
+{"id": "q_s4_dienmay_8", "type": "number", "answer": 492, "alias": []}
+{"id": "q_s4_dienmay_9", "type": "unanswerable", "answer": null, "alias": [], "reason": "File bán hàng không có cột khách hàng nên không xác định được."}
+{"id": "q_s4_vuatraicay_1", "type": "number", "answer": 287878500, "alias": []}
+{"id": "q_s4_vuatraicay_2", "type": "number", "answer": 8202, "alias": []}
+{"id": "q_s4_vuatraicay_3", "type": "number", "answer": 256.5, "alias": []}
+{"id": "q_s4_vuatraicay_4", "type": "percent", "answer": 7.29, "alias": []}
+{"id": "q_s4_vuatraicay_5", "type": "string", "answer": "Cam sành", "alias": []}
+{"id": "q_s4_vuatraicay_6", "type": "date", "answer": "2026-06-22", "alias": []}
+{"id": "q_s4_vuatraicay_7", "type": "boolean", "answer": true, "alias": []}
+{"id": "q_s4_vuatraicay_8", "type": "number", "answer": 94000, "alias": []}
+{"id": "q_s4_vuatraicay_9", "type": "unanswerable", "answer": null, "alias": [], "reason": "Dữ liệu không ghi nguồn vườn nhập nên không trả lời được."}
+{"id": "q_s4_tiectiec_1", "type": "number", "answer": 854200000, "alias": []}
+{"id": "q_s4_tiectiec_2", "type": "number", "answer": 385200000, "alias": []}
+{"id": "q_s4_tiectiec_3", "type": "boolean", "answer": false, "alias": []}
+{"id": "q_s4_tiectiec_4", "type": "string", "answer": "Chủ nhật", "alias": []}
+{"id": "q_s4_tiectiec_5", "type": "date", "answer": "2026-05-31", "alias": []}
+{"id": "q_s4_tiectiec_6", "type": "list", "answer": ["Tiệc cưới", "Liên hoan công ty", "Thôi nôi"], "alias": []}
+{"id": "q_s4_tiectiec_7", "type": "number", "answer": 643700000, "alias": []}
+{"id": "q_s4_tiectiec_8", "type": "percent", "answer": 51.75, "alias": []}
+{"id": "q_s4_tiectiec_9", "type": "unanswerable", "answer": null, "alias": [], "reason": "Dữ liệu không ghi đánh giá của khách nên không trả lời được."}

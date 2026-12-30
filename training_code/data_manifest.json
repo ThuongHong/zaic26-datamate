@@ -1,0 +1,1526 @@
+{
+ "note": "No model was trained or fine-tuned. Data here: the organizers' training split (source of the few-shot prompt assets in assets/) and self-generated synthetic validation splits (pipeline checks only; never used in prompts).",
+ "base_model": {
+  "name": "ornith-ai/Ornith-1.5-9B",
+  "url": "https://huggingface.co/ornith-ai/Ornith-1.5-9B",
+  "revision": "489cb97981b8654bcfcf30ce1f94ed1b62e07b53",
+  "license": "MIT",
+  "parameters": "9B",
+  "in_image": "/code/models/Ornith-1.5-9B"
+ },
+ "files": [
+  {
+   "path": "assets/c_dsl_expr.md",
+   "bytes": 914,
+   "sha256": "94ce2399ccf032e896a5078cc7cf4dadffcecfc84a1f458aba3b7802a0e59a32"
+  },
+  {
+   "path": "assets/dsl.md",
+   "bytes": 24927,
+   "sha256": "7fcc6426c90a4d54f372b3c6153fae8ca89b46b1c8862618207986651e0dc7d2"
+  },
+  {
+   "path": "assets/loop/dsl.md",
+   "bytes": 12886,
+   "sha256": "f695f88db6168bc910d48ef17914e0e77d8549a0d0ab2e9ff9694329506d1cae"
+  },
+  {
+   "path": "assets/loop/pool_0.jsonl",
+   "bytes": 48726,
+   "sha256": "bd8c8c6cc738f9f814de8b1cb687f5af3410c93431c2939900a98b7c5f71bb2c"
+  },
+  {
+   "path": "assets/loop/pool_1.jsonl",
+   "bytes": 24729,
+   "sha256": "a5597622568cca0435a35cdf8608939faa7adeddb823dad1ad677785965df5f2"
+  },
+  {
+   "path": "assets/loop/pool_2.jsonl",
+   "bytes": 5923,
+   "sha256": "b3c3973e540d91d0c246ae1b8ca0459cc7ed2137319e9b2b29d5619a50aa56b1"
+  },
+  {
+   "path": "assets/loop/pool_3.jsonl",
+   "bytes": 2868,
+   "sha256": "e2efb419e54a444f99f8b4c7b919d05767438528bd27478d016fd05dfb97af2e"
+  },
+  {
+   "path": "assets/pool_0.jsonl",
+   "bytes": 68555,
+   "sha256": "1ef32acb85abf119daa6a4772deed2d9496815287a419e7b1add6cfb945e0320"
+  },
+  {
+   "path": "assets/pool_1.jsonl",
+   "bytes": 34286,
+   "sha256": "2460885d790daa14c1652ad70c304e38bf743766cc33f747551891ba9e0398c3"
+  },
+  {
+   "path": "assets/pool_2.jsonl",
+   "bytes": 5509,
+   "sha256": "b4235f5b1de67aa2b42713f56acc11cdb8243dbcde587491c25962193052ffaf"
+  },
+  {
+   "path": "assets/pool_3.jsonl",
+   "bytes": 9793,
+   "sha256": "a9f38b1c37746060955825941ce5eb08f2270a2edce558a16f8eba807ef43442"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/gold/answers.jsonl",
+   "bytes": 8928,
+   "sha256": "f72b3b4ba890de78b503c42ff26b94b12d273c87bb087fb6ab504092c9a654f4"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/calendar.csv",
+   "bytes": 44048,
+   "sha256": "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_gasnuoc/README.md",
+   "bytes": 895,
+   "sha256": "c2f4688df8a70fbf0c2bf2540c2ec8c545d84b79af9e5a63b057b1086b646aaf"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_gasnuoc/don_giao.xlsx",
+   "bytes": 21286,
+   "sha256": "2caf271a2e11b35522644209ff5725979707b9f2a6d5ac3da8f83d217ba21373"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_gasnuoc/loai_binh.csv",
+   "bytes": 103,
+   "sha256": "1814ed974a0068197a4a8b60976e636799a19e7b24cd303ba3c4e0bcaeeb6d5e"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_giatui/README.md",
+   "bytes": 941,
+   "sha256": "c570912c39f40c1d37e0bd1c7b110509048fab34cbebac025e875e751f9efe6d"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_giatui/bang_gia.csv",
+   "bytes": 108,
+   "sha256": "0afd74e183256656495b27bd39f54c6285306c79791d6dfd6642254b588f80d5"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_giatui/phieu_giat.xlsx",
+   "bytes": 22644,
+   "sha256": "b92deb9e89a9530a65fdd186d8a085991fd76e22dac54c5caa967cfa1d60ed3e"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_gym/README.md",
+   "bytes": 778,
+   "sha256": "db88b2eab314a34f9a796f488990a8d5c2275faaa52586630c36e3d715c509b5"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_gym/hoi_vien.csv",
+   "bytes": 15625,
+   "sha256": "d42152f8b085d046ccc501eb9e97ec3d8971019080c8d093eaffdefd661b369c"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_hocthem/README.md",
+   "bytes": 1040,
+   "sha256": "daac49b66f87ff79a61fb895859a0968397b3b19bc6958d5ea4753897447135a"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_hocthem/buoi_hoc.xlsx",
+   "bytes": 12564,
+   "sha256": "9cfe7c7ee65cdc6682cd1c013247e41507d078138af90323328b09a3566e1362"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_hocthem/hoc_vien.csv",
+   "bytes": 12612,
+   "sha256": "8afa1322bbf17af228c14d82d364759433359951c6fec42c61af14eeae8d78c4"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_homestay/DatPhong.xlsx",
+   "bytes": 19256,
+   "sha256": "6d9e4735e1e81d0601efc90515a9bbb0f010914c5a38aa44cb61c8dc3dc02508"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_homestay/README.md",
+   "bytes": 739,
+   "sha256": "2d402737be47adef67402f05f885505544737cc4e530a7140dbd6f490107d0ab"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_karaoke/README.md",
+   "bytes": 678,
+   "sha256": "bbc7caf858622b583c6d54108afbb78391d761dd5cda3680bb9f19ee01d07595"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_karaoke/phien_hat.csv",
+   "bytes": 22376,
+   "sha256": "ef50b51c10dfb193d753fab0ce6493de34688bc3620ad7de6698059b98f5c13b"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_moto/README.md",
+   "bytes": 955,
+   "sha256": "ecb2d1b2662906de4932d024d5946fb28b4dc07675acfdda0454540b95910290"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_moto/phieu_thue.xlsx",
+   "bytes": 21585,
+   "sha256": "c5316668b3718f966bcbff913350a2bf02c81f05a61ea2b77a258a238fe93a97"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_moto/xe.csv",
+   "bytes": 313,
+   "sha256": "75781149497c30e9d0f504252ab0b3e1f6077b6ad0f2485e044b7e6369e51c83"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_nhakhoa/README.md",
+   "bytes": 1002,
+   "sha256": "aea72e35ece6fc13bedfc8edf5e04792fbda9cd4f469e18f40dcdb8a22a7cf7e"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_nhakhoa/dich_vu.csv",
+   "bytes": 185,
+   "sha256": "420a66b19add5e86573d8c66efaf445b12961ad5beb712b9c18b44b69cb213e3"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_nhakhoa/phieu_kham.xlsx",
+   "bytes": 21708,
+   "sha256": "ceda9e16a1f882201e3abeb9b462797c329eb1c2e95673dc36166370b49a6cd2"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_spa/README.md",
+   "bytes": 837,
+   "sha256": "015f6093ebdcb3526818a850be33396a9a7a48e03511c19d83bd3718f67a2506"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_spa/nhan_vien.csv",
+   "bytes": 65,
+   "sha256": "7b4c8b6c5b2902f386c617bb3efcd5d56083edb3165a3376f705203a07a01273"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_spa/phieu_dich_vu.csv",
+   "bytes": 39575,
+   "sha256": "5257ef2d4ee4862538fcc490dddf7af5970f4e6cfa28651902df690a603b7c45"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_thoitrang/README.md",
+   "bytes": 945,
+   "sha256": "f2afa3e89b5313f92765501cdeef75e393de7050a7a1625df49df5320625f670"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_thoitrang/hoa_don.xlsx",
+   "bytes": 27398,
+   "sha256": "6284c3ff032e067be77e64947970a78d2d7b52188d63a847a708614f1950dcf8"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_thoitrang/san_pham.csv",
+   "bytes": 326,
+   "sha256": "cc52767786faa7322c5c19b6dc523ff60b15f70d39a2714ab30bcc995cbc1f7c"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_thucung/README.md",
+   "bytes": 863,
+   "sha256": "890de09e48f5d9670b3019b6e5b4e0628c5af6c2833cd9db95da0a2dedde276e"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_thucung/lich_hen.xlsx",
+   "bytes": 21575,
+   "sha256": "18181dd5bd2297dda8c9ec395a6fd61cf04c400cc8354f6c6ae7238a105c4f05"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_thucung/vaccine.csv",
+   "bytes": 86,
+   "sha256": "a5a068828a0d5efe3a73b8cbfa02275268e69b4914ec0e738be46f8913187c2d"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_tiemvang/README.md",
+   "bytes": 1002,
+   "sha256": "a12db98907364aa9dbdc6d35ec513c4480822629daffada01494bd34ef8b216b"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_tiemvang/gia_vang.csv",
+   "bytes": 4947,
+   "sha256": "4a8e9d0e81258553f3647943fa9cf10cab6e8f940df8b3fbb55cb5ac6023c7f4"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/data/syn_tiemvang/giao_dich.xlsx",
+   "bytes": 21486,
+   "sha256": "1841a4f8eafc02be2dd5411ea2774c91bb018e464aae58e178c6fa84c42fe7a1"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/questions.jsonl",
+   "bytes": 16017,
+   "sha256": "7550cde18ef59baa1f27fd0ab86bee58ef827ab8d72106e0c4aa9527c5510f64"
+  },
+  {
+   "path": "training_code/data/synthetic/synall/split/rulebook.md",
+   "bytes": 23495,
+   "sha256": "22623d8117b4d2c48ec522828de873281f1e4c95a444e83108e3c189323da4b3"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/gold/answers.jsonl",
+   "bytes": 8935,
+   "sha256": "7530c19f927c23cf30e9f24ba576caff47fb805f9051808e547e93165be90da1"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/calendar.csv",
+   "bytes": 44048,
+   "sha256": "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_gasnuoc/README.md",
+   "bytes": 895,
+   "sha256": "c2f4688df8a70fbf0c2bf2540c2ec8c545d84b79af9e5a63b057b1086b646aaf"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_gasnuoc/don_giao.xlsx",
+   "bytes": 21216,
+   "sha256": "9760c119fd067fb8e0b5ba9f3f90a296d1fb8afd41524405193e5c7b570a6539"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_gasnuoc/loai_binh.csv",
+   "bytes": 103,
+   "sha256": "1814ed974a0068197a4a8b60976e636799a19e7b24cd303ba3c4e0bcaeeb6d5e"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_giatui/README.md",
+   "bytes": 941,
+   "sha256": "c570912c39f40c1d37e0bd1c7b110509048fab34cbebac025e875e751f9efe6d"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_giatui/bang_gia.csv",
+   "bytes": 108,
+   "sha256": "0afd74e183256656495b27bd39f54c6285306c79791d6dfd6642254b588f80d5"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_giatui/phieu_giat.xlsx",
+   "bytes": 22463,
+   "sha256": "c56f93bdc1da701d8c36e8acacc85e8987fc3ed75f492a1a18445fa15ca20050"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_gym/README.md",
+   "bytes": 778,
+   "sha256": "db88b2eab314a34f9a796f488990a8d5c2275faaa52586630c36e3d715c509b5"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_gym/hoi_vien.csv",
+   "bytes": 15607,
+   "sha256": "f388ed05d9fe2de80376a0d91f468bdc1d9ac5b3b44fb5fa8d2915171982ecd1"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_hocthem/README.md",
+   "bytes": 1040,
+   "sha256": "daac49b66f87ff79a61fb895859a0968397b3b19bc6958d5ea4753897447135a"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_hocthem/buoi_hoc.xlsx",
+   "bytes": 12486,
+   "sha256": "8e989074d2cfd76dd4b07ef045a8f57e9d9348d4a2379821121ce174a0fd7711"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_hocthem/hoc_vien.csv",
+   "bytes": 12646,
+   "sha256": "3724bb5031b1dee6f64ae7c1df4d814dec751f5b133e28d85a067f6ca38649a4"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_homestay/DatPhong.xlsx",
+   "bytes": 19253,
+   "sha256": "430f03f55f0c6af38cdc3f815663dff31256f73daf27ce972892de270de10a3e"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_homestay/README.md",
+   "bytes": 739,
+   "sha256": "2d402737be47adef67402f05f885505544737cc4e530a7140dbd6f490107d0ab"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_karaoke/README.md",
+   "bytes": 678,
+   "sha256": "bbc7caf858622b583c6d54108afbb78391d761dd5cda3680bb9f19ee01d07595"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_karaoke/phien_hat.csv",
+   "bytes": 22357,
+   "sha256": "e01bcebf735d1448b8f20e6031e5d7411592b3e39217f042b53e885c99964048"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_moto/README.md",
+   "bytes": 955,
+   "sha256": "ecb2d1b2662906de4932d024d5946fb28b4dc07675acfdda0454540b95910290"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_moto/phieu_thue.xlsx",
+   "bytes": 21506,
+   "sha256": "7e6c74a7b09857b4810d37073606d5de9ca30d608b25c75e5702eb285d28d4c5"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_moto/xe.csv",
+   "bytes": 313,
+   "sha256": "75781149497c30e9d0f504252ab0b3e1f6077b6ad0f2485e044b7e6369e51c83"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_nhakhoa/README.md",
+   "bytes": 1002,
+   "sha256": "aea72e35ece6fc13bedfc8edf5e04792fbda9cd4f469e18f40dcdb8a22a7cf7e"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_nhakhoa/dich_vu.csv",
+   "bytes": 185,
+   "sha256": "420a66b19add5e86573d8c66efaf445b12961ad5beb712b9c18b44b69cb213e3"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_nhakhoa/phieu_kham.xlsx",
+   "bytes": 21599,
+   "sha256": "ff2e1d4743c09cd2d932b8107ce1b8b887cc94d1029c4292db72d0774b6f2bdb"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_spa/README.md",
+   "bytes": 837,
+   "sha256": "015f6093ebdcb3526818a850be33396a9a7a48e03511c19d83bd3718f67a2506"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_spa/nhan_vien.csv",
+   "bytes": 65,
+   "sha256": "7b4c8b6c5b2902f386c617bb3efcd5d56083edb3165a3376f705203a07a01273"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_spa/phieu_dich_vu.csv",
+   "bytes": 39563,
+   "sha256": "c6fada6fe85d2bf75a69e02cdae4561a66f35c83aba4a1cb11bf3d116efe2fff"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_thoitrang/README.md",
+   "bytes": 945,
+   "sha256": "f2afa3e89b5313f92765501cdeef75e393de7050a7a1625df49df5320625f670"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_thoitrang/hoa_don.xlsx",
+   "bytes": 27289,
+   "sha256": "a4fd9c924d278b14ac3070411448fb5bfad07464af5962693b29d5d1ba62ec84"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_thoitrang/san_pham.csv",
+   "bytes": 326,
+   "sha256": "cc52767786faa7322c5c19b6dc523ff60b15f70d39a2714ab30bcc995cbc1f7c"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_thucung/README.md",
+   "bytes": 863,
+   "sha256": "890de09e48f5d9670b3019b6e5b4e0628c5af6c2833cd9db95da0a2dedde276e"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_thucung/lich_hen.xlsx",
+   "bytes": 21465,
+   "sha256": "5dab55f5e41963a135f1a6e06df6843bbfd0f5fc687bd663b16586b7ee9a51d9"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_thucung/vaccine.csv",
+   "bytes": 86,
+   "sha256": "a5a068828a0d5efe3a73b8cbfa02275268e69b4914ec0e738be46f8913187c2d"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_tiemvang/README.md",
+   "bytes": 1002,
+   "sha256": "a12db98907364aa9dbdc6d35ec513c4480822629daffada01494bd34ef8b216b"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_tiemvang/gia_vang.csv",
+   "bytes": 4947,
+   "sha256": "1d1d95b657a52f1f71985a0843e5bee90836d38b51698bfa413a0d1a03eac3a1"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/data/syn_tiemvang/giao_dich.xlsx",
+   "bytes": 21418,
+   "sha256": "e976a8f01cbd24b6dd89eb9a9f94505ed9fed8d92c2fef474d79bd884b8f7d8e"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/questions.jsonl",
+   "bytes": 16017,
+   "sha256": "a7cd78409aa315ae1526406c05644833c8cb8c7d13d0c8c93390b910224fc8f4"
+  },
+  {
+   "path": "training_code/data/synthetic/synf/split/rulebook.md",
+   "bytes": 23495,
+   "sha256": "22623d8117b4d2c48ec522828de873281f1e4c95a444e83108e3c189323da4b3"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/gold/answers.jsonl",
+   "bytes": 8909,
+   "sha256": "ed4c1a89e604a205a4f47c456eb07a23019ae1c70f903b5c68427db805b16d51"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/calendar.csv",
+   "bytes": 44048,
+   "sha256": "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_gasnuoc/README.md",
+   "bytes": 895,
+   "sha256": "c2f4688df8a70fbf0c2bf2540c2ec8c545d84b79af9e5a63b057b1086b646aaf"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_gasnuoc/don_giao.xlsx",
+   "bytes": 21212,
+   "sha256": "2a740e1e36a10d86eda0a2157c58a69dbdc252aad11876570e922108a7f80e40"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_gasnuoc/loai_binh.csv",
+   "bytes": 103,
+   "sha256": "1814ed974a0068197a4a8b60976e636799a19e7b24cd303ba3c4e0bcaeeb6d5e"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_giatui/README.md",
+   "bytes": 941,
+   "sha256": "c570912c39f40c1d37e0bd1c7b110509048fab34cbebac025e875e751f9efe6d"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_giatui/bang_gia.csv",
+   "bytes": 108,
+   "sha256": "0afd74e183256656495b27bd39f54c6285306c79791d6dfd6642254b588f80d5"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_giatui/phieu_giat.xlsx",
+   "bytes": 22461,
+   "sha256": "0f9d49c9a7e681bcac0e09551605a1359aefc20ddbd59722f0e11931ff2f6477"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_gym/README.md",
+   "bytes": 778,
+   "sha256": "db88b2eab314a34f9a796f488990a8d5c2275faaa52586630c36e3d715c509b5"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_gym/hoi_vien.csv",
+   "bytes": 15601,
+   "sha256": "2ed988e6341cf252f216c27154e3d4c6a3b7c3310a6078aad0705923421f2a2a"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_hocthem/README.md",
+   "bytes": 1040,
+   "sha256": "daac49b66f87ff79a61fb895859a0968397b3b19bc6958d5ea4753897447135a"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_hocthem/buoi_hoc.xlsx",
+   "bytes": 12484,
+   "sha256": "11d91c27e0b6bd148c162450533fc74ed20e8fb116253cbf05eaf872569bf729"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_hocthem/hoc_vien.csv",
+   "bytes": 12497,
+   "sha256": "15819273c97adcd13fa4cded1029750b27b45f4a35f7c75eb4c2c0e97f2d9ecb"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_homestay/DatPhong.xlsx",
+   "bytes": 19202,
+   "sha256": "edd310eb4561cd2b230266ec710b15ac100df641cb5f02c6a99d5043d20b1b28"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_homestay/README.md",
+   "bytes": 739,
+   "sha256": "2d402737be47adef67402f05f885505544737cc4e530a7140dbd6f490107d0ab"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_karaoke/README.md",
+   "bytes": 678,
+   "sha256": "bbc7caf858622b583c6d54108afbb78391d761dd5cda3680bb9f19ee01d07595"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_karaoke/phien_hat.csv",
+   "bytes": 22432,
+   "sha256": "0cb2363392893d799dcaf57e414ce27d7fc56fdcff167b17ff65c71eb93768ec"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_moto/README.md",
+   "bytes": 955,
+   "sha256": "ecb2d1b2662906de4932d024d5946fb28b4dc07675acfdda0454540b95910290"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_moto/phieu_thue.xlsx",
+   "bytes": 21577,
+   "sha256": "4cfd7c1e71745da8e961cad3cd9ff54c1d0ad384aa2b1c451e719080550a708d"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_moto/xe.csv",
+   "bytes": 313,
+   "sha256": "75781149497c30e9d0f504252ab0b3e1f6077b6ad0f2485e044b7e6369e51c83"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_nhakhoa/README.md",
+   "bytes": 1002,
+   "sha256": "aea72e35ece6fc13bedfc8edf5e04792fbda9cd4f469e18f40dcdb8a22a7cf7e"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_nhakhoa/dich_vu.csv",
+   "bytes": 185,
+   "sha256": "420a66b19add5e86573d8c66efaf445b12961ad5beb712b9c18b44b69cb213e3"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_nhakhoa/phieu_kham.xlsx",
+   "bytes": 21632,
+   "sha256": "e723302fe0fcf894abd40fc0522579f48e0b85f1c319a706fe68fa2d7dc10ae4"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_spa/README.md",
+   "bytes": 837,
+   "sha256": "015f6093ebdcb3526818a850be33396a9a7a48e03511c19d83bd3718f67a2506"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_spa/nhan_vien.csv",
+   "bytes": 65,
+   "sha256": "7b4c8b6c5b2902f386c617bb3efcd5d56083edb3165a3376f705203a07a01273"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_spa/phieu_dich_vu.csv",
+   "bytes": 39695,
+   "sha256": "f9d25ca4983e8074853e95fcfba7e058485ce6c9940c13bd4c917f407623ee81"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_thoitrang/README.md",
+   "bytes": 945,
+   "sha256": "f2afa3e89b5313f92765501cdeef75e393de7050a7a1625df49df5320625f670"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_thoitrang/hoa_don.xlsx",
+   "bytes": 27343,
+   "sha256": "9c9cc565221574f3f161e40fec511d545db3f766f55a843c9be88ec2609c39dc"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_thoitrang/san_pham.csv",
+   "bytes": 326,
+   "sha256": "cc52767786faa7322c5c19b6dc523ff60b15f70d39a2714ab30bcc995cbc1f7c"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_thucung/README.md",
+   "bytes": 863,
+   "sha256": "890de09e48f5d9670b3019b6e5b4e0628c5af6c2833cd9db95da0a2dedde276e"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_thucung/lich_hen.xlsx",
+   "bytes": 21338,
+   "sha256": "b97b4f61072b9f25f43c9243f4e8a6586588ad3eec81b770298b44a1586bf433"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_thucung/vaccine.csv",
+   "bytes": 86,
+   "sha256": "a5a068828a0d5efe3a73b8cbfa02275268e69b4914ec0e738be46f8913187c2d"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_tiemvang/README.md",
+   "bytes": 1002,
+   "sha256": "a12db98907364aa9dbdc6d35ec513c4480822629daffada01494bd34ef8b216b"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_tiemvang/gia_vang.csv",
+   "bytes": 4947,
+   "sha256": "2ad4fafb15bfcffd16db2112ddf36a17157526f902b81d60fa57b51c0a96306c"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/data/syn_tiemvang/giao_dich.xlsx",
+   "bytes": 21315,
+   "sha256": "b798db6967b93ad71458510c35203cfe721f875898da8dd06394501dd6e0a1a5"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/questions.jsonl",
+   "bytes": 16017,
+   "sha256": "6150ac9ac620aee41da817cb45632ddb3141da0ee43854d34515f23dfe968e93"
+  },
+  {
+   "path": "training_code/data/synthetic/synh/split/rulebook.md",
+   "bytes": 23495,
+   "sha256": "22623d8117b4d2c48ec522828de873281f1e4c95a444e83108e3c189323da4b3"
+  },
+  {
+   "path": "training_code/data/synthetic/synth/answers.jsonl",
+   "bytes": 3256,
+   "sha256": "4f6638afccb18128edd514644a867d6e24e359f3fce58c5e336ea67c3c60e755"
+  },
+  {
+   "path": "training_code/data/synthetic/synth/calendar.csv",
+   "bytes": 44048,
+   "sha256": "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+  },
+  {
+   "path": "training_code/data/synthetic/synth/data/syn_gym/README.md",
+   "bytes": 778,
+   "sha256": "db88b2eab314a34f9a796f488990a8d5c2275faaa52586630c36e3d715c509b5"
+  },
+  {
+   "path": "training_code/data/synthetic/synth/data/syn_gym/hoi_vien.csv",
+   "bytes": 15625,
+   "sha256": "d42152f8b085d046ccc501eb9e97ec3d8971019080c8d093eaffdefd661b369c"
+  },
+  {
+   "path": "training_code/data/synthetic/synth/data/syn_homestay/DatPhong.xlsx",
+   "bytes": 19256,
+   "sha256": "6d9e4735e1e81d0601efc90515a9bbb0f010914c5a38aa44cb61c8dc3dc02508"
+  },
+  {
+   "path": "training_code/data/synthetic/synth/data/syn_homestay/README.md",
+   "bytes": 739,
+   "sha256": "2d402737be47adef67402f05f885505544737cc4e530a7140dbd6f490107d0ab"
+  },
+  {
+   "path": "training_code/data/synthetic/synth/data/syn_karaoke/README.md",
+   "bytes": 678,
+   "sha256": "bbc7caf858622b583c6d54108afbb78391d761dd5cda3680bb9f19ee01d07595"
+  },
+  {
+   "path": "training_code/data/synthetic/synth/data/syn_karaoke/phien_hat.csv",
+   "bytes": 22376,
+   "sha256": "ef50b51c10dfb193d753fab0ce6493de34688bc3620ad7de6698059b98f5c13b"
+  },
+  {
+   "path": "training_code/data/synthetic/synth/data/syn_spa/README.md",
+   "bytes": 837,
+   "sha256": "015f6093ebdcb3526818a850be33396a9a7a48e03511c19d83bd3718f67a2506"
+  },
+  {
+   "path": "training_code/data/synthetic/synth/data/syn_spa/nhan_vien.csv",
+   "bytes": 65,
+   "sha256": "7b4c8b6c5b2902f386c617bb3efcd5d56083edb3165a3376f705203a07a01273"
+  },
+  {
+   "path": "training_code/data/synthetic/synth/data/syn_spa/phieu_dich_vu.csv",
+   "bytes": 39575,
+   "sha256": "5257ef2d4ee4862538fcc490dddf7af5970f4e6cfa28651902df690a603b7c45"
+  },
+  {
+   "path": "training_code/data/synthetic/synth/questions.jsonl",
+   "bytes": 6179,
+   "sha256": "2fe1ad228b75779fd0703086fdeb0e2594eda1d64360bc2a34d850d0fdb8c3ed"
+  },
+  {
+   "path": "training_code/data/synthetic/synth/rulebook.md",
+   "bytes": 20108,
+   "sha256": "349f5c1a03f076cc62ccf4b03131a42b4f03af8d9c350518f6571dbe4b6e00da"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/answers.jsonl",
+   "bytes": 5672,
+   "sha256": "babdb3dfdddb275e5172fe207c5fc595c76b7c0692eef573ed84950e14c22a6a"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/calendar.csv",
+   "bytes": 44048,
+   "sha256": "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_gasnuoc/README.md",
+   "bytes": 895,
+   "sha256": "c2f4688df8a70fbf0c2bf2540c2ec8c545d84b79af9e5a63b057b1086b646aaf"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_gasnuoc/don_giao.xlsx",
+   "bytes": 21286,
+   "sha256": "2caf271a2e11b35522644209ff5725979707b9f2a6d5ac3da8f83d217ba21373"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_gasnuoc/loai_binh.csv",
+   "bytes": 103,
+   "sha256": "1814ed974a0068197a4a8b60976e636799a19e7b24cd303ba3c4e0bcaeeb6d5e"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_giatui/README.md",
+   "bytes": 941,
+   "sha256": "c570912c39f40c1d37e0bd1c7b110509048fab34cbebac025e875e751f9efe6d"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_giatui/bang_gia.csv",
+   "bytes": 108,
+   "sha256": "0afd74e183256656495b27bd39f54c6285306c79791d6dfd6642254b588f80d5"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_giatui/phieu_giat.xlsx",
+   "bytes": 22644,
+   "sha256": "b92deb9e89a9530a65fdd186d8a085991fd76e22dac54c5caa967cfa1d60ed3e"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_hocthem/README.md",
+   "bytes": 1040,
+   "sha256": "daac49b66f87ff79a61fb895859a0968397b3b19bc6958d5ea4753897447135a"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_hocthem/buoi_hoc.xlsx",
+   "bytes": 12564,
+   "sha256": "9cfe7c7ee65cdc6682cd1c013247e41507d078138af90323328b09a3566e1362"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_hocthem/hoc_vien.csv",
+   "bytes": 12612,
+   "sha256": "8afa1322bbf17af228c14d82d364759433359951c6fec42c61af14eeae8d78c4"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_moto/README.md",
+   "bytes": 955,
+   "sha256": "ecb2d1b2662906de4932d024d5946fb28b4dc07675acfdda0454540b95910290"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_moto/phieu_thue.xlsx",
+   "bytes": 21585,
+   "sha256": "c5316668b3718f966bcbff913350a2bf02c81f05a61ea2b77a258a238fe93a97"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_moto/xe.csv",
+   "bytes": 313,
+   "sha256": "75781149497c30e9d0f504252ab0b3e1f6077b6ad0f2485e044b7e6369e51c83"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_nhakhoa/README.md",
+   "bytes": 1002,
+   "sha256": "aea72e35ece6fc13bedfc8edf5e04792fbda9cd4f469e18f40dcdb8a22a7cf7e"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_nhakhoa/dich_vu.csv",
+   "bytes": 185,
+   "sha256": "420a66b19add5e86573d8c66efaf445b12961ad5beb712b9c18b44b69cb213e3"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_nhakhoa/phieu_kham.xlsx",
+   "bytes": 21708,
+   "sha256": "ceda9e16a1f882201e3abeb9b462797c329eb1c2e95673dc36166370b49a6cd2"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_thoitrang/README.md",
+   "bytes": 945,
+   "sha256": "f2afa3e89b5313f92765501cdeef75e393de7050a7a1625df49df5320625f670"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_thoitrang/hoa_don.xlsx",
+   "bytes": 27398,
+   "sha256": "6284c3ff032e067be77e64947970a78d2d7b52188d63a847a708614f1950dcf8"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_thoitrang/san_pham.csv",
+   "bytes": 326,
+   "sha256": "cc52767786faa7322c5c19b6dc523ff60b15f70d39a2714ab30bcc995cbc1f7c"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_thucung/README.md",
+   "bytes": 863,
+   "sha256": "890de09e48f5d9670b3019b6e5b4e0628c5af6c2833cd9db95da0a2dedde276e"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_thucung/lich_hen.xlsx",
+   "bytes": 21575,
+   "sha256": "18181dd5bd2297dda8c9ec395a6fd61cf04c400cc8354f6c6ae7238a105c4f05"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_thucung/vaccine.csv",
+   "bytes": 86,
+   "sha256": "a5a068828a0d5efe3a73b8cbfa02275268e69b4914ec0e738be46f8913187c2d"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_tiemvang/README.md",
+   "bytes": 1002,
+   "sha256": "a12db98907364aa9dbdc6d35ec513c4480822629daffada01494bd34ef8b216b"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_tiemvang/gia_vang.csv",
+   "bytes": 4947,
+   "sha256": "4a8e9d0e81258553f3647943fa9cf10cab6e8f940df8b3fbb55cb5ac6023c7f4"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/data/syn_tiemvang/giao_dich.xlsx",
+   "bytes": 21486,
+   "sha256": "1841a4f8eafc02be2dd5411ea2774c91bb018e464aae58e178c6fa84c42fe7a1"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/questions.jsonl",
+   "bytes": 9838,
+   "sha256": "0204b19934d6edb9188c998278896739d32809415a419ba50ea7ff20f1aa7c4a"
+  },
+  {
+   "path": "training_code/data/synthetic/synth2/rulebook.md",
+   "bytes": 21902,
+   "sha256": "1cc64f239ac9f97feae8d22ff6c25f6d266c1c9fab6f2d4e403be62dfdfdd3aa"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/answers.jsonl",
+   "bytes": 6567,
+   "sha256": "3cbc06d34512751a8e6aeffeb29c6e4d553aa377de1b42e11850e92f84e5e432"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/calendar.csv",
+   "bytes": 44048,
+   "sha256": "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_mamnon/README.md",
+   "bytes": 1689,
+   "sha256": "b8c91adb64aa6a503de337c093570cd9ee648de6fe30379b0842592ef70d410f"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_mamnon/be.csv",
+   "bytes": 4118,
+   "sha256": "907d5bd1595c9dcce798c0321b2b45cdc5d25c3b7b253ce751eab694b8d99e41"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_mamnon/lop.csv",
+   "bytes": 133,
+   "sha256": "5896cee08ac0e3c14c3bf6829c87c8d4337054dae9fc55fbdd11db5cca6ffc1c"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_mamnon/nghi_hoc.xlsx",
+   "bytes": 18562,
+   "sha256": "bd3ecba7a6a2519ee82037c87954d210802b0922db7bd7430fc49da76c313c4b"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_nongsan/README.md",
+   "bytes": 2096,
+   "sha256": "1f609ed75cd584d577a2479cfc581a9ac99ef75160c552ecc28fe1801caa6da9"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_nongsan/ban_hang.xlsx",
+   "bytes": 42077,
+   "sha256": "d716793318574666a0a35ab56be3f2c824951913c68177439b2a5db304e90d89"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_nongsan/hang.csv",
+   "bytes": 549,
+   "sha256": "fc74c6250d579167a1756bde0776253a2ad88b89db99b2ed610d90d1c060d44d"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_nongsan/thu_no.csv",
+   "bytes": 4319,
+   "sha256": "b5650ad829ff104b8c071f33dd9fff614cc8007e95ca4eeaf86728d8292b0e05"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_phongtro/README.md",
+   "bytes": 2306,
+   "sha256": "d591f8bbdf3eaef8a213e59a11e33caeb61ea6a755a6510d942c54b6309e0248"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_phongtro/chi_so_dien_nuoc.xlsx",
+   "bytes": 11336,
+   "sha256": "eec8389b48ff1468ae49828ec7df87f4ab7c1d5f9d0cdd30afbb940921166030"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_phongtro/don_gia.csv",
+   "bytes": 141,
+   "sha256": "e561e791f7639d98375d123bca57db8040ff10cd8d4ffeb0041b9250b8da9126"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_phongtro/hop_dong.csv",
+   "bytes": 1075,
+   "sha256": "0fc6bdcfba5d09ec071a59e236c27af1abd36e556f6bdd059c2a3b13940d48d5"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_phongtro/phong.csv",
+   "bytes": 291,
+   "sha256": "0b8293aafafdc48fe4eb7b9d5fe066637d21828c319ec58e7192518cc34fb6fc"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_quanan/README.md",
+   "bytes": 1780,
+   "sha256": "29915e784ed7cff52d104bbcb4bfa6be6ec746da167bb5e371c0d7a4ceb7b4a7"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_quanan/ban.csv",
+   "bytes": 283,
+   "sha256": "76334be86c0d640743157ebcb7eb0afafd102376f8bf5947955cab598b0cade2"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_quanan/hoa_don.xlsx",
+   "bytes": 84921,
+   "sha256": "b6b97de673bb96116c719c86680791ae1025d668cf724cda873cd455b83d782a"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_quanan/nhan_vien.csv",
+   "bytes": 198,
+   "sha256": "cbb8e62173639cef307871c92d8ab3fc5134cf596715b06590bc487c1dd926d5"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_sanbong/README.md",
+   "bytes": 1572,
+   "sha256": "f5e8c96e8a8ec9caf7a4954714451523ae516e9ed81f10755f85ffed8bbd0fc2"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_sanbong/bang_gia.csv",
+   "bytes": 293,
+   "sha256": "e3d028f20d0d421ecff554440ac03620ebe3ef86ee6c5b3875a89e7c5c7ce1b1"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_sanbong/dat_san.xlsx",
+   "bytes": 53521,
+   "sha256": "3962689886b007792ff8d7ab08128e5b1efc9093bc6fb318e5bf01bf33825a2b"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_sanbong/san.csv",
+   "bytes": 143,
+   "sha256": "d4d1a9913a1af1cbb2186c8766498f47d66b0bcc2a8d152a7156d51f45634bf1"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_tiembanh/README.md",
+   "bytes": 1746,
+   "sha256": "b4ff95402a3e784f0dc6d619120c8356f2177746a37c980c36083543e173b9c2"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_tiembanh/don_dat.xlsx",
+   "bytes": 38582,
+   "sha256": "871a619f84e57ccd4e61c3a1eddd1fdfd1023cff8c9228e2bfe5173b3b6a433b"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_tiembanh/menu.csv",
+   "bytes": 883,
+   "sha256": "e7b995fcab7be41479b8632a8ff482bce145507cd8d2b400076702db56389331"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_vexe/README.md",
+   "bytes": 1801,
+   "sha256": "b710589bbbb80cb04cd9696f3843cb22d52cadab9c170ad52c1b4640656d4102"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_vexe/nha_xe.csv",
+   "bytes": 95,
+   "sha256": "c8cba1ab7fb29adc9c4610a90a4887363fa29d01d9f68afafd2ad8b1d063d106"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_vexe/nhan_vien.csv",
+   "bytes": 114,
+   "sha256": "418683270969b297f7af2bed9db54a3529a165eaaee7ee8e82a2191e48039aca"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_vexe/tuyen.csv",
+   "bytes": 174,
+   "sha256": "7f8c74e209b139763eda6c009354cfb52b1e7933ca2f986d2065179e342549a0"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_vexe/ve_ban.xlsx",
+   "bytes": 46425,
+   "sha256": "184600514d4187b68a4b94cdbbca07a0fd781053d4b9f47dfed0bd343176320f"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_xuongmay/README.md",
+   "bytes": 1566,
+   "sha256": "aa94479e3072e7705d97100cd6e2ce3440a8aa29b1713a0ce314581dcd3534b2"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_xuongmay/don_gia.csv",
+   "bytes": 736,
+   "sha256": "7a3f014d74ef01f2804eb546e4a29ae5168b1abd8d67dde845febf9d098f138a"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_xuongmay/san_luong.xlsx",
+   "bytes": 47174,
+   "sha256": "ed506c5507e1fcce23741b74fb13b7df9d2607b8cde8ca8a89aed4ac60765500"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/data/syn3_xuongmay/tho.csv",
+   "bytes": 257,
+   "sha256": "f8795ebc355840287d6cb66501fcad10f9d3bcc82aa8f3e5cb47305c2c31eeea"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/questions.jsonl",
+   "bytes": 11829,
+   "sha256": "2d3ec1b49b0c00bb02ce238a0133b47b52ea925d3c092c00c407ef95a4646fe0"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3/rulebook.md",
+   "bytes": 25855,
+   "sha256": "39033855b53648141b1e79fa84e130e1fd3559f4de5fbcabd67bc91150dd466e"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/answers.jsonl",
+   "bytes": 6556,
+   "sha256": "6784b75256ff378f0fbec2d93810dcbb8474b43547f674c4ef7ceba8224720ef"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/calendar.csv",
+   "bytes": 44048,
+   "sha256": "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_mamnon/README.md",
+   "bytes": 1689,
+   "sha256": "b8c91adb64aa6a503de337c093570cd9ee648de6fe30379b0842592ef70d410f"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_mamnon/be.csv",
+   "bytes": 4069,
+   "sha256": "ea10ac1cbdb01b6d9dc2d4af28afdb4d21724e7ac0d97796f5f620bcac986611"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_mamnon/lop.csv",
+   "bytes": 133,
+   "sha256": "5896cee08ac0e3c14c3bf6829c87c8d4337054dae9fc55fbdd11db5cca6ffc1c"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_mamnon/nghi_hoc.xlsx",
+   "bytes": 17654,
+   "sha256": "f4f225ea10e3ec77601bbfec0ba212b8befe3a6ae839b97ca13c40f5d83befb6"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_nongsan/README.md",
+   "bytes": 2096,
+   "sha256": "1f609ed75cd584d577a2479cfc581a9ac99ef75160c552ecc28fe1801caa6da9"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_nongsan/ban_hang.xlsx",
+   "bytes": 42108,
+   "sha256": "3299e3f11306d3065d44b694d5c80e0b2aac67beb41b914a87b95fa5f52394c3"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_nongsan/hang.csv",
+   "bytes": 549,
+   "sha256": "fc74c6250d579167a1756bde0776253a2ad88b89db99b2ed610d90d1c060d44d"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_nongsan/thu_no.csv",
+   "bytes": 4377,
+   "sha256": "ee4a817346fbd57bbe92d3fe844ac326dc31ba7e6accd7a1335da44671b365c2"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_phongtro/README.md",
+   "bytes": 2306,
+   "sha256": "d591f8bbdf3eaef8a213e59a11e33caeb61ea6a755a6510d942c54b6309e0248"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_phongtro/chi_so_dien_nuoc.xlsx",
+   "bytes": 11249,
+   "sha256": "2d4ab73f458ecfce30f02893e00a6d490931e1e734d0ec41e98bb40d2d7f16c6"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_phongtro/don_gia.csv",
+   "bytes": 141,
+   "sha256": "e561e791f7639d98375d123bca57db8040ff10cd8d4ffeb0041b9250b8da9126"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_phongtro/hop_dong.csv",
+   "bytes": 1272,
+   "sha256": "67f25a599bdbe3ce43b4d6db39f933a4cec89d28ea81cad9717b0057ffe52dd8"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_phongtro/phong.csv",
+   "bytes": 291,
+   "sha256": "e907313e4ee3545de493f21cee27553a27d4283df3f9cc40abeb169f2a8002f3"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_quanan/README.md",
+   "bytes": 1780,
+   "sha256": "29915e784ed7cff52d104bbcb4bfa6be6ec746da167bb5e371c0d7a4ceb7b4a7"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_quanan/ban.csv",
+   "bytes": 283,
+   "sha256": "76334be86c0d640743157ebcb7eb0afafd102376f8bf5947955cab598b0cade2"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_quanan/hoa_don.xlsx",
+   "bytes": 85684,
+   "sha256": "cea9b241fe0ca3b1fe791ab61e25b251eb5a2237bd28868d09e96c7acebbb607"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_quanan/nhan_vien.csv",
+   "bytes": 198,
+   "sha256": "cbb8e62173639cef307871c92d8ab3fc5134cf596715b06590bc487c1dd926d5"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_sanbong/README.md",
+   "bytes": 1572,
+   "sha256": "f5e8c96e8a8ec9caf7a4954714451523ae516e9ed81f10755f85ffed8bbd0fc2"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_sanbong/bang_gia.csv",
+   "bytes": 293,
+   "sha256": "e3d028f20d0d421ecff554440ac03620ebe3ef86ee6c5b3875a89e7c5c7ce1b1"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_sanbong/dat_san.xlsx",
+   "bytes": 51809,
+   "sha256": "410a52f6843aab2e12114e922dd46afe4ecb4cf746b2050e320033ad91bb3970"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_sanbong/san.csv",
+   "bytes": 143,
+   "sha256": "d4d1a9913a1af1cbb2186c8766498f47d66b0bcc2a8d152a7156d51f45634bf1"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_tiembanh/README.md",
+   "bytes": 1746,
+   "sha256": "b4ff95402a3e784f0dc6d619120c8356f2177746a37c980c36083543e173b9c2"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_tiembanh/don_dat.xlsx",
+   "bytes": 38616,
+   "sha256": "c0ed7f1ec813a6334203eca5c24985d20b28df95cd78f14dd85958da3a582e07"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_tiembanh/menu.csv",
+   "bytes": 883,
+   "sha256": "e7b995fcab7be41479b8632a8ff482bce145507cd8d2b400076702db56389331"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_vexe/README.md",
+   "bytes": 1801,
+   "sha256": "b710589bbbb80cb04cd9696f3843cb22d52cadab9c170ad52c1b4640656d4102"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_vexe/nha_xe.csv",
+   "bytes": 95,
+   "sha256": "c8cba1ab7fb29adc9c4610a90a4887363fa29d01d9f68afafd2ad8b1d063d106"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_vexe/nhan_vien.csv",
+   "bytes": 114,
+   "sha256": "418683270969b297f7af2bed9db54a3529a165eaaee7ee8e82a2191e48039aca"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_vexe/tuyen.csv",
+   "bytes": 174,
+   "sha256": "7f8c74e209b139763eda6c009354cfb52b1e7933ca2f986d2065179e342549a0"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_vexe/ve_ban.xlsx",
+   "bytes": 46487,
+   "sha256": "a457aee9f256246871f1453ac1a060095e9f483fcf873090206f842d987d29ec"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_xuongmay/README.md",
+   "bytes": 1566,
+   "sha256": "aa94479e3072e7705d97100cd6e2ce3440a8aa29b1713a0ce314581dcd3534b2"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_xuongmay/don_gia.csv",
+   "bytes": 736,
+   "sha256": "7a3f014d74ef01f2804eb546e4a29ae5168b1abd8d67dde845febf9d098f138a"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_xuongmay/san_luong.xlsx",
+   "bytes": 53682,
+   "sha256": "f3cdb1b06dca113eb4f069009a3822b56521ca99cf7bbfa5f338ad156fa8613a"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/data/syn3_xuongmay/tho.csv",
+   "bytes": 257,
+   "sha256": "f8795ebc355840287d6cb66501fcad10f9d3bcc82aa8f3e5cb47305c2c31eeea"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/questions.jsonl",
+   "bytes": 11829,
+   "sha256": "2d3ec1b49b0c00bb02ce238a0133b47b52ea925d3c092c00c407ef95a4646fe0"
+  },
+  {
+   "path": "training_code/data/synthetic/synth3_held/rulebook.md",
+   "bytes": 25855,
+   "sha256": "39033855b53648141b1e79fa84e130e1fd3559f4de5fbcabd67bc91150dd466e"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/answers.jsonl",
+   "bytes": 4985,
+   "sha256": "287b893f4f95cf4ed42173db3e3e087a8308dcc0ec9c2c5d5ab62e7a02ce66d3"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/calendar.csv",
+   "bytes": 44048,
+   "sha256": "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_dienmay/README.md",
+   "bytes": 2453,
+   "sha256": "80b2a7173be806d706b037f1744fbce55e04aeb68d6a6b210bde4ea718bee469"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_dienmay/cn1_quan1.xlsx",
+   "bytes": 18052,
+   "sha256": "19afea4f30025ed223f373784613ed5c283953f900af010bc278e073b36224cb"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_dienmay/cn2_thuduc.csv",
+   "bytes": 8781,
+   "sha256": "b30938fb25ca307a4136d35ecba3b0da7c3215e53e20e545e527f97a25080674"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_dienmay/hang.csv",
+   "bytes": 913,
+   "sha256": "7d5fd6df48ec4664d5d0282fcd57fd3b239b4b5a30afc4e78f4293324bc64497"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_dienmay/nhan_vien.csv",
+   "bytes": 234,
+   "sha256": "9b1045a4e4b62de8a81a6ff3ad9b586b95266465b48f4b2fa2972a0df0b6454b"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_nhaccu/README.md",
+   "bytes": 2745,
+   "sha256": "ca5ed6f7e054089426761e70c60e2a31e9df61811fdd98c3a6df384ee4c1c81d"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_nhaccu/shop_nhac_cu.sqlite",
+   "bytes": 57344,
+   "sha256": "065d1b204fbb667760dd62a5e3e9053efd16db100f8b229289daeaac89b002bf"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_taphoa/README.md",
+   "bytes": 2605,
+   "sha256": "192d9f4d3c52e9ca01f69ae12f96ec21b9f5dee94ea49c86c4dbc9da3abe2a51"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_taphoa/hang_hoa.csv",
+   "bytes": 9344,
+   "sha256": "d999067888188a46b8ef4da3ab1c6fc5d2cd307e7cbb659ef9e483a2826c2278"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_taphoa/quy_doi.csv",
+   "bytes": 4017,
+   "sha256": "c5149580c7c2dd43d7bb3b46a30c876b2b1ca7546d7e58ed98b83f6c23eb47b2"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_taphoa/so_ban_hang.xlsx",
+   "bytes": 87906,
+   "sha256": "015799d08b7dfeaefb0b02ebef2e3c8ac1ccfc9b0a41b056ab96fb2e7fd2a965"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_taphoa/tra_no.csv",
+   "bytes": 1904,
+   "sha256": "3daa8618cf0fa9391c39850e3fcc603c271525f1043648a37d2465dbcc6a591e"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_tiectiec/README.md",
+   "bytes": 2067,
+   "sha256": "3eff1fe72eda8551a5c67a7ec8a8b7b6d73c54cddfd8cf71d8a39c31edcf9c2f"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_tiectiec/chi_phi.csv",
+   "bytes": 2816,
+   "sha256": "b25ec272fed14b6949470de0c5ae625113d2b5c4d0c49b578b23355e648578c8"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_tiectiec/gia_von.csv",
+   "bytes": 123,
+   "sha256": "b12257ff32ef3173a31a16cd1df16a20ac94d07ed462271313e03c7c1dd8d0e9"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_tiectiec/tiec.xlsx",
+   "bytes": 16297,
+   "sha256": "e45118037448a50e9b4eac3f4cde9641ae55f0c40a614a5f56922e17e63e6252"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_trasua/README.md",
+   "bytes": 1996,
+   "sha256": "7a3ac9ae75222c854a893b45d67447adeccb43c3b473c28e22acc15f79acd906"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_trasua/don_hang.xlsx",
+   "bytes": 81715,
+   "sha256": "c6ef83888c02793ca955c40dc5240aacd2c9c8c4d93efff4fe9309e0c699dede"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_trasua/kenh.csv",
+   "bytes": 63,
+   "sha256": "d3a9b93ea7b475bbde04fd7ae00ad32c41a9e9bde92d13a43067fa9f459d036c"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_trasua/menu.csv",
+   "bytes": 573,
+   "sha256": "e2a29aba3b73139c64e6beb800a667f46770fa9b2c26c1be7dd19e8c3ac0cd00"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_trasua/topping.csv",
+   "bytes": 136,
+   "sha256": "a9809969fc1dfebcb5d11e73240e3dc7715aabeb8f5124fcd4f8a5b0b454af28"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_vuatraicay/README.md",
+   "bytes": 1860,
+   "sha256": "4540585dcb1335d0f3262f1571dc38bead67a25a4e07cf9bc12b39d49fa022c6"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_vuatraicay/ban_hang.csv",
+   "bytes": 73337,
+   "sha256": "b4fcd0fb275fd534efec4abd3c64a764cf9081769da000dd815d2e13b73333aa"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/data/syn4_vuatraicay/nhap_hang.xlsx",
+   "bytes": 7007,
+   "sha256": "88b556b52a12c27eedfff2f1cad86669e4d01beeb43c960ebecd20e75e1ef17c"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/questions.jsonl",
+   "bytes": 8914,
+   "sha256": "305b269e539617115eaf6b71b13cdcd82fb7371b0c94126862f26435156fde07"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4/rulebook.md",
+   "bytes": 24385,
+   "sha256": "d28db92b6ebeece1a6779a0b2981a80aa1b0e593199b71a8babb980100a4b80a"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/answers.jsonl",
+   "bytes": 4992,
+   "sha256": "824c8fb9c6a1533251d4037b7664b93f134ac799a48b9b29f786da0aee0fd5a9"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/calendar.csv",
+   "bytes": 44048,
+   "sha256": "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_dienmay/README.md",
+   "bytes": 2453,
+   "sha256": "80b2a7173be806d706b037f1744fbce55e04aeb68d6a6b210bde4ea718bee469"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_dienmay/cn1_quan1.xlsx",
+   "bytes": 18122,
+   "sha256": "be78db54563115b3aa4f277458f7f3178292c073a2f43bed9d8976353008e13a"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_dienmay/cn2_thuduc.csv",
+   "bytes": 8673,
+   "sha256": "129f444ebb0dfa829aa45a8530071daabdc6936fd041e544aa88b0d55f5d603e"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_dienmay/hang.csv",
+   "bytes": 913,
+   "sha256": "7d5fd6df48ec4664d5d0282fcd57fd3b239b4b5a30afc4e78f4293324bc64497"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_dienmay/nhan_vien.csv",
+   "bytes": 234,
+   "sha256": "9b1045a4e4b62de8a81a6ff3ad9b586b95266465b48f4b2fa2972a0df0b6454b"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_nhaccu/README.md",
+   "bytes": 2745,
+   "sha256": "ca5ed6f7e054089426761e70c60e2a31e9df61811fdd98c3a6df384ee4c1c81d"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_nhaccu/shop_nhac_cu.sqlite",
+   "bytes": 57344,
+   "sha256": "e03024ae536173eac2801205f2e809ad6a064f4dabcc43d47f98973aca33068f"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_taphoa/README.md",
+   "bytes": 2605,
+   "sha256": "192d9f4d3c52e9ca01f69ae12f96ec21b9f5dee94ea49c86c4dbc9da3abe2a51"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_taphoa/hang_hoa.csv",
+   "bytes": 9339,
+   "sha256": "59ebb38576677dcca4a813b815f701e16ce7a3fdeea0be83f2db9ad4264cc960"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_taphoa/quy_doi.csv",
+   "bytes": 4017,
+   "sha256": "c5149580c7c2dd43d7bb3b46a30c876b2b1ca7546d7e58ed98b83f6c23eb47b2"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_taphoa/so_ban_hang.xlsx",
+   "bytes": 87811,
+   "sha256": "7cfd7919bcc8270cdc83cb651ad534d07bba0d8526b91931ac5de3c78296e393"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_taphoa/tra_no.csv",
+   "bytes": 2008,
+   "sha256": "75f2d94b21ca14ee975c9237960bc565afcb8b5d69472a730bd9606816944dfc"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_tiectiec/README.md",
+   "bytes": 2067,
+   "sha256": "3eff1fe72eda8551a5c67a7ec8a8b7b6d73c54cddfd8cf71d8a39c31edcf9c2f"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_tiectiec/chi_phi.csv",
+   "bytes": 2564,
+   "sha256": "d7e0dc3c44f87bc2ea1fa4c979176aa58dd5c3f457e0f73205bec5d55ab3df16"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_tiectiec/gia_von.csv",
+   "bytes": 123,
+   "sha256": "b12257ff32ef3173a31a16cd1df16a20ac94d07ed462271313e03c7c1dd8d0e9"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_tiectiec/tiec.xlsx",
+   "bytes": 16414,
+   "sha256": "d84e89d5e637b684507594f6bf133927fb419ed8baffadebf510dba20879f813"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_trasua/README.md",
+   "bytes": 1996,
+   "sha256": "7a3ac9ae75222c854a893b45d67447adeccb43c3b473c28e22acc15f79acd906"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_trasua/don_hang.xlsx",
+   "bytes": 81680,
+   "sha256": "6e84d37152b21a2788ff88157249cb87ce4a04a1fe0c4824e7524f6b71a54e8d"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_trasua/kenh.csv",
+   "bytes": 63,
+   "sha256": "d3a9b93ea7b475bbde04fd7ae00ad32c41a9e9bde92d13a43067fa9f459d036c"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_trasua/menu.csv",
+   "bytes": 573,
+   "sha256": "e2a29aba3b73139c64e6beb800a667f46770fa9b2c26c1be7dd19e8c3ac0cd00"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_trasua/topping.csv",
+   "bytes": 136,
+   "sha256": "a9809969fc1dfebcb5d11e73240e3dc7715aabeb8f5124fcd4f8a5b0b454af28"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_vuatraicay/README.md",
+   "bytes": 1860,
+   "sha256": "4540585dcb1335d0f3262f1571dc38bead67a25a4e07cf9bc12b39d49fa022c6"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_vuatraicay/ban_hang.csv",
+   "bytes": 74316,
+   "sha256": "a9609b4519b9a6c55bd1f5cae7b261e15710dd644ef0846350aee2d5adde2d74"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/data/syn4_vuatraicay/nhap_hang.xlsx",
+   "bytes": 7002,
+   "sha256": "95069999b4dac522b2fb216e8a33b5c23b32b3f77fc573befad1b33d781f0521"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/questions.jsonl",
+   "bytes": 8914,
+   "sha256": "305b269e539617115eaf6b71b13cdcd82fb7371b0c94126862f26435156fde07"
+  },
+  {
+   "path": "training_code/data/synthetic/synth4_held/rulebook.md",
+   "bytes": 24385,
+   "sha256": "d28db92b6ebeece1a6779a0b2981a80aa1b0e593199b71a8babb980100a4b80a"
+  },
+  {
+   "path": "training_code/data/train.zip",
+   "bytes": 128118095,
+   "sha256": "c1adbc654a301c30e4cf20b55d301381025f49db1162d88322b552d7472fea01"
+  }
+ ],
+ "splits": {
+  "train (training_code/data/train.zip)": {
+   "source": "https://dl-challenge.zalo.ai/2026/datamate_dkewxftdzo/train.zip",
+   "questions": 3000,
+   "businesses": 30
+  },
+  "training_code/data/synthetic/synall/split": {
+   "questions": 104,
+   "businesses": 12
+  },
+  "training_code/data/synthetic/synf/split": {
+   "questions": 104,
+   "businesses": 12
+  },
+  "training_code/data/synthetic/synh/split": {
+   "questions": 104,
+   "businesses": 12
+  },
+  "training_code/data/synthetic/synth": {
+   "questions": 40,
+   "businesses": 4
+  },
+  "training_code/data/synthetic/synth2": {
+   "questions": 64,
+   "businesses": 8
+  },
+  "training_code/data/synthetic/synth3": {
+   "questions": 72,
+   "businesses": 8
+  },
+  "training_code/data/synthetic/synth3_held": {
+   "questions": 72,
+   "businesses": 8
+  },
+  "training_code/data/synthetic/synth4": {
+   "questions": 54,
+   "businesses": 6
+  },
+  "training_code/data/synthetic/synth4_held": {
+   "questions": 54,
+   "businesses": 6
+  }
+ }
+}

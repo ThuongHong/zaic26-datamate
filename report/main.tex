@@ -1,0 +1,366 @@
+% Build: latexmk -xelatex main.tex   (IEEEtran V1.8b, conference mode)
+\documentclass[conference]{IEEEtran}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.88]
+\usepackage{amsmath,booktabs,array,graphicx,xcolor,cite,url}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[hidelinks]{hyperref}
+\definecolor{cok}{HTML}{257DE0}\definecolor{cbad}{HTML}{F47230}\definecolor{cabs}{HTML}{CFCFCF}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcommand{\cwa}[3]{#1\,/\,#2\,/\,#3}
+\newcommand{\repourl}{https://github.com/ThuongHong/zaic26-datamate}
+
+% ---- fill these in before submission ------------------------------------------------
+\newcommand{\groupid}{\todo{Group ID}}
+\newcommand{\idHong}{\todo{MSSV}}
+\newcommand{\idKhoa}{\todo{MSSV}}
+\newcommand{\idAn}{\todo{MSSV}}
+\newcommand{\idKhang}{\todo{MSSV}}
+\newcommand{\workAn}{\todo{tasks of Nguyễn Thiên Ấn}}
+\newcommand{\workKhang}{\todo{tasks of Lê Nguyên Khang}}
+% -------------------------------------------------------------------------------------
+
+\begin{document}
+\title{Rulebook-Aware Query Parsing with Execution Voting for Vietnamese Business Data: FITHCMUS-39 at ZAIC 2026 DataMate}
+\author{\IEEEauthorblockN{Group \groupid{} --- Zalo AI Challenge team \textbf{FITHCMUS-39}}
+\IEEEauthorblockA{Lưu Thượng Hồng (\idHong), Nguyễn Ngọc Khoa (\idKhoa),\\ Nguyễn Thiên Ấn (\idAn), Lê Nguyên Khang (\idKhang)\\
+Faculty of Information Technology, University of Science, VNU-HCM\\
+Code: \url{\repourl}}}
+\maketitle
+
+\begin{abstract}
+DataMate asks a system to answer everyday Vietnamese questions over the CSV, Excel and SQLite files of one small business. A correct answer scores $+1$, a wrong one $-1$ and an abstention $0$. Our system never lets the language model compute. An unmodified 9.65B-parameter model maps file columns to known roles and translates each question into a JSON query; a deterministic executor that implements the competition rulebook computes the answer; and a vote over executed candidates chooses an answer or abstains. On the 3000 training questions the final decision stage reaches a penalized accuracy (PA) of 0.997, and the system scored 0.965 on the Public leaderboard (rank 125). It did not generalize to the private rounds. In the first, it scores about $-0.67$ against an unofficial key. In the second, a repeated rulebook heading crashed our parser and every question was submitted as an abstention, a PA of 0. We report the ablations that led to the design and analyze the failure. Its main cause is that the system reports ``the data cannot answer this'' when the truth is ``our query language cannot express this''. We also show that vote agreement, an excellent confidence signal on familiar businesses, is nearly useless on unfamiliar ones.
+\end{abstract}
+\begin{IEEEkeywords}
+table question answering, semantic parsing, small language models, selective prediction, Vietnamese
+\end{IEEEkeywords}
+
+\section{Introduction}
+Shop owners keep their books in spreadsheets, but few can query them. The DataMate track of the Zalo AI Challenge 2026 (ZAIC)~\cite{zaic} asks for an agent that takes the raw files of one business and a question in informal Vietnamese and returns a typed answer, or declines when the data cannot support one. Inference must run offline within 6 hours on two RTX 5090 GPUs, with at most 15B model parameters in total.
+
+Two properties shaped our design. First, a shared \emph{rulebook} fixes what words mean: which orders count as revenue, how to round, when a week starts. Small models apply such rules unreliably when they write free-form code, whereas ordinary code applies them the same way every time. Second, wrong answers cost as much as correct answers earn, so the system needs a reason to believe an answer before giving it.
+
+We therefore split the work. The language model only \emph{translates}; a deterministic executor \emph{computes}. This report covers:
+\begin{itemize}
+\item the pipeline, the choice of model, and the rule that decides between answering and abstaining (Sections~\ref{sec:pipe}--\ref{sec:abst});
+\item baselines and ablations, including the ideas we rejected (Section~\ref{sec:res});
+\item the leaderboard results and an analysis of why a system with 0.997 on training data failed in the private rounds (Sections~\ref{sec:lb}--\ref{sec:lim}).
+\end{itemize}
+
+\section{Task, Data and Metric}\label{sec:task}
+Each split contains a rulebook, a solar--lunar calendar, the files of several businesses with a short README each, and questions with an as-of date that anchors expressions such as ``last week''. An answer is a number, percent, string, date, boolean, list or table, or one of two special types: \texttt{unanswerable} (the data does not record the information) and \texttt{abstain}. Table~\ref{tab:data} lists the splits. Rulebooks and industries differ between splits.
+
+\begin{table}[t]
+\caption{Data splits. Only the training split has official answers.}\label{tab:data}\centering
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lrrl@{}}\toprule
+Split & Questions & Businesses & Industries\\\midrule
+Training & 3000 & 30 & mostly retail, food, pharmacy\\
+Public test & 1000 & 14 & adds 3 new industries\\
+Private round 1 & 500 & 14 & 12, of which 10 new\\
+Private round 2 & 500 & 17 & adds school, payroll, rental\\\bottomrule
+\end{tabular}
+\end{table}
+
+With $C$ correct, $W$ wrong and $A$ abstained out of $N=C+W+A$ questions, the metric is
+\begin{equation}
+\mathrm{PA}=\frac{C-W}{N}.
+\end{equation}
+An answer that is correct with probability $p$ has expected score $2p-1$, so it should be given only when $p>0.5$. This is classification with a reject option~\cite{chow,geifman}. The same threshold applies to \texttt{unanswerable}, because a wrong \texttt{unanswerable} also scores $-1$. Section~\ref{sec:priv} shows the price of forgetting this. Results below are written as \cwa{$C$}{$W$}{$A$}; precision is $C/(C+W)$.
+
+\section{Pipeline}\label{sec:pipe}
+Fig.~\ref{fig:pipe} shows the submitted system. Parsing runs as one process per GPU, and answers are rewritten after every batch, so an interrupted run keeps its progress.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[font=\footnotesize,node distance=3.2mm,
+ b/.style={draw=black!55,rounded corners=1.5pt,align=center,text width=66mm,inner sep=3.2pt},
+ m/.style={b,fill=cok!12,draw=cok},io/.style={b,draw=none,fill=black!6},a/.style={-{Stealth[length=1.8mm]},black!65}]
+\node[io](i){\textbf{Input}: business files, README, rulebook, calendar, question, as-of date};
+\node[m,below=of i](g){\textbf{1. Column roles} (rules, then LLM)\\order id, date, item, quantity, customer, \ldots};
+\node[b,below=of g](c){\textbf{2. Canonical tables} (pandas)\\orders, lines, catalogue, debts, imports; the rest stay ``open''};
+\node[m,below=of c](p){\textbf{3. Parsing} (LLM, 2 independent draws)\\question $\rightarrow$ JSON query; more samples if needed};
+\node[b,below=of p](e){\textbf{4. Repair and execution}\\period and contract checks, rulebook-aware executor};
+\node[b,below=of e](v){\textbf{5. Validated vote}\\drop violations, choose the best-supported result, check its type};
+\node[io,below=of v](o){\textbf{Output}: answer, \texttt{unanswerable} or \texttt{abstain}, plus a log per question};
+\foreach \x/\y in {i/g,g/c,c/p,p/e,e/v,v/o}\draw[a](\x)--(\y);
+\end{tikzpicture}
+\caption{The submitted pipeline. Blue steps call the language model; all others are deterministic code.}\label{fig:pipe}
+\end{figure}
+
+\subsection{From raw files to canonical tables}
+Files range from flat CSVs and monthly Excel sheets to point-of-sale exports split over several files, handwritten ledgers and SQLite databases. Header and README rules assign a role to each column they recognize, and the model classifies the rest. Deterministic code then builds canonical tables and applies the rulebook's file conventions: total rows, blank cells that continue a group, duplicate lines, unit conversions and dates typed in several formats. Columns that match no role are kept in \emph{open tables} under their own headers instead of being dropped.
+
+\subsection{The query language}
+A query is one JSON object with an answer type, a measure, filters, a period, and optional grouping, ranking and comparison. ``What percentage of orders were cancelled in March 2026?'' becomes
+\begin{quote}\footnotesize\ttfamily
+\{"type":"percent", "measure":"cancel\_rate",\\
+\ "period":\{"kind":"month",\\
+\ \ \ \ \ \ \ \ \ \ \ "month":"2026-03"\}\}
+\end{quote}
+Measures cover revenue, orders, quantities, debts, stock, expiry, imports, profit and price effects, among others. The rulebook definition lives in the executor, so the model never has to recall that a returned order is not revenue. A generic measure, \texttt{raw}, aggregates open tables for facts outside the standard schema. The model can also reply that a question is \texttt{unsupported} by the language, which counts as an abstaining sample.
+
+\subsection{Parsing and execution}
+The prompt holds the language description, a profile of the business's tables, data values that resemble words in the question, rulebook sections that the training rulebook lacks, and worked examples retrieved from the training split. Text typed with Telex or VNI keystroke residue is converted to accented Vietnamese first. The model reasons before answering (temperature 0.6, at most 3072 reasoning tokens, fixed seed per request).
+
+Sampling is adaptive. A draw starts with two samples and adds a third on disagreement, up to four \emph{rescue} samples (two of which see the earlier attempts), and three re-parses with an extended description. Each question gets two independent draws. In our training replay, 2870 of 3000 questions needed only four samples in total.
+
+Each query is repaired by general rules, for example when its period contradicts the date phrase in the question. It is then checked against a \emph{contract} extracted from the question (expected type, period, named filters) and executed.
+
+\section{Model Choice}\label{sec:model}
+\textbf{We use Ornith-1.5-9B~\cite{ornith} with its published weights and no fine-tuning}: 9,653,104,368 parameters, MIT license, revision \texttt{489cb97}, half precision, served with vLLM 0.32~\cite{vllm}. It is the only model in the image and performs both column mapping and parsing.
+
+The choice came in steps. Qwen3-8B~\cite{qwen3} was our first parser. Qwen3.5-9B~\cite{qwen35} replaced it: single-sample accuracy was statistically indistinguishable (21 vs.\ 18 discordant questions, McNemar~\cite{mcnemar} $p=0.75$), but it was about 28\% faster per sample. On one development branch, Gemma~4 12B~\cite{gemma4} then beat Qwen3.5-9B on development data (pooled $\Delta$PA $+0.073$, 95\% CI $[0.036, 0.135]$, $n=818$). The branch that became our submission used Ornith-1.5-9B, which has the same architecture and size as Qwen3.5-9B and worked with our prompts. \emph{We never ran a controlled comparison of Ornith and Gemma on the final code}, so we do not claim that Ornith is the better parser.
+
+We considered fine-tuning twice and dropped it both times. A QLoRA-style~\cite{qlora} run on free Kaggle T4 GPUs failed with numerical overflow in half precision. Later we prepared self-distillation from the model's own verified samples, but 2860 of the 3000 training questions were already answered correctly by every sample. That left 62 mixed questions to learn from, at about 17 hours per epoch. The errors that mattered came from data layouts and missing query features, which fine-tuning on this split would not address.
+
+\section{Deciding Whether to Answer}\label{sec:abst}
+The decision uses only executed results:
+\begin{enumerate}
+\item \textbf{Exclude.} Candidates that violate a hard constraint of the question, such as a filter on the wrong customer, cannot vote. A query that ranks items loses to one that does not when the question asks for no ranking.
+\item \textbf{Vote.} Candidates are grouped by \emph{executed answer}, not by query text, as in self-consistency and execution-based selection~\cite{selfcons,mbrexec,lever}. The group with the highest total validity score wins.
+\item \textbf{Abstain when evidence is weak:} no candidate executes; the only evidence is queries recovered from cut-off replies and fewer than two agree; a \texttt{raw} answer is contested and holds under 60\% of the \texttt{raw} votes or fewer than three votes; a share falls outside 0--100\%; or the value does not fit its declared type.
+\item \textbf{Default to abstention.} A valid file of abstentions is written before any model call, so a crash or timeout costs 0 rather than $-1$.
+\end{enumerate}
+
+Outside these cases a plurality is enough; the submitted system does \emph{not} require a minimum agreement. On training data this was right. Of the 2998 answered questions, 54 had a split vote and the winner was correct in 52, so demanding unanimity would have lost 52 correct answers to avoid 2 wrong ones. Section~\ref{sec:priv} revisits this choice on unfamiliar data.
+
+The \texttt{unanswerable} type follows a different path. It is returned when the period lies outside the data, when the schema shows that the requested attribute is absent, or when it wins the vote. It is blocked while an open column resembles the thing asked about.
+
+\section{Validation Results}\label{sec:res}
+\subsection{Protocol}
+We split the training businesses, not the questions, into development (20 businesses, 1897 questions) and holdout (10 businesses, 1103 questions). Holdout was read only in aggregate, although after 31 October three holdout pharmacies became development data. Early ablations use 300-question samples of development. Confidence intervals resample whole businesses. Late in the project the full training split served as a regression test, so \emph{training scores of the final system are in-sample}. For evidence on new industries we generated synthetic businesses whose answers are computed by the generator, not by our executor.
+
+\subsection{Baselines and core design}
+Table~\ref{tab:base} compares architectures. The baseline is a multi-turn agent that writes pandas code, reads the output and retries up to six times. It did worse than abstaining on everything: in 197 of its 204 answers it had never printed any data before answering. Replacing generated code with our query language raised PA from $-0.300$ to 0.843 with the same model.
+
+\begin{table}[t]
+\caption{Baselines and design ablations on 300-question development samples. The first agent row uses a different sample of the same 20 businesses.}\label{tab:base}\centering
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrr@{}}\toprule
+System & $C$\,/\,$W$\,/\,$A$ & PA\\\midrule
+Abstain on everything & \cwa{0}{0}{300} & 0.000\\
+Code agent, Qwen3-8B & \cwa{57}{147}{96} & $-0.300$\\
+Code agent + helpers + vote, Qwen3.5-9B & \cwa{201}{43}{56} & 0.527\\\midrule
+Query language, Qwen3-8B, 1 sample & \cwa{269}{16}{15} & 0.843\\
+\quad + agreement vote & \cwa{273}{6}{21} & 0.890\\
+Query language, Qwen3.5-9B, 1 sample & \cwa{277}{8}{15} & 0.897\\
+\quad + agreement vote & \cwa{281}{6}{13} & \textbf{0.917}\\\bottomrule
+\end{tabular}
+\end{table}
+
+Two more ablations on the same sample guided the prompt. Choosing worked examples by similarity rather than at random raised single-sample PA from 0.553 to 0.827 without reasoning ($p\approx10^{-11}$). Reasoning before answering added only 2.3 points of accuracy, which was not significant ($p=0.19$).
+
+\subsection{Unseen businesses}
+Table~\ref{tab:hold} follows the holdout businesses. The first frozen system fell from 0.890 on development to 0.485, mostly through abstention on file layouts it could not normalize. Two results stand out. Refusing \texttt{unanswerable} when normalization had visibly failed removed 50 wrong answers and lost no correct one. Handing abstentions to a code agent \emph{hurt}: it added 15 correct and 32 wrong answers, because the questions our language could not express were also the ones the agent got wrong. We dropped it.
+
+\begin{table}[t]
+\caption{Holdout: 1103 questions, 10 unseen businesses.}\label{tab:hold}\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+System & $C$\,/\,$W$\,/\,$A$ & Prec. & PA\\\midrule
+First frozen parser + vote & \cwa{574}{39}{490} & 0.936 & 0.485\\
++ LLM column roles, Qwen3.5-9B & \cwa{835}{102}{166} & 0.891 & 0.665\\
++ abstention guards & \cwa{835}{52}{216} & 0.941 & 0.710\\
+\quad + code agent on abstentions & \cwa{850}{84}{169} & 0.910 & 0.694\\
++ order-total loader fix & \cwa{856}{66}{181} & 0.928 & \textbf{0.716}\\\bottomrule
+\end{tabular}
+\end{table}
+
+Rescue sampling was then adopted on development ($+0.047$, CI $[0.031,0.065]$) and confirmed on holdout ($+0.066$, CI $[0.027,0.105]$).
+
+\subsection{The submitted system}
+Table~\ref{tab:final} reports the submitted line of code. One draw of samples gives 0.993--0.994 on training data and combining two draws gives 0.997. A fresh parse with an earlier prompt gave 0.991, so differences of a few thousandths are sampling noise.
+
+\begin{table}[t]
+\caption{The submitted code line. Training rows are in-sample; synthetic rows are businesses in industries absent from training.}\label{tab:final}\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Evaluation set & $C$\,/\,$W$\,/\,$A$ & Prec. & PA\\\midrule
+Training, draw 1 only & \cwa{2988}{10}{2} & 0.997 & 0.993\\
+Training, draw 2 only & \cwa{2990}{7}{3} & 0.998 & 0.994\\
+Training, both draws & \cwa{2995}{3}{2} & 0.999 & \textbf{0.997}\\
+Training, rewritten headers$^{a}$ & \cwa{2890}{65}{45} & 0.978 & 0.942\\\midrule
+Synthetic A (12 ind.), tuned on & \cwa{87}{4}{13} & 0.956 & 0.798\\
+Synthetic A, held-out data & \cwa{85}{11}{8} & 0.885 & 0.712\\
+Synthetic A, fresh data & \cwa{88}{6}{10} & 0.936 & 0.788\\
+Synthetic B (8 ind.), tuned on & \cwa{40}{17}{15} & 0.702 & 0.319\\
+Synthetic C (6 layouts), tuned on & \cwa{33}{8}{13} & 0.805 & 0.463\\\bottomrule
+\multicolumn{4}{@{}p{0.95\columnwidth}@{}}{\rule{0pt}{2.6ex}\footnotesize $^{a}$Earlier version, one draw: every header renamed, columns shuffled, values unchanged.}
+\end{tabular}
+\end{table}
+
+The synthetic sets warned us. Set~A started at $-0.038$ and rose to 0.798 as we fixed general gaps, but its held-out versions repeat the same question wording on new rows, so they test the data layer and not the language. Set~B, with eight further industries, scored $-0.042$ on first contact and still only 0.319 after fixes. Held-out data for B and C gave 0.35 and 0.43. \emph{The first-contact scores, near zero, were the honest forecast for new industries.}
+
+\subsection{Robustness ablations}
+We rewrote 420 training questions in five typing styles (Table~\ref{tab:var}). Decoding keystroke residue fixed most of the loss. Questions without any accents remain harder, because words such as ``bao nhiêu'' (how much) and ``nhiều'' (many) become similar.
+
+\begin{table}[t]
+\caption{PA on 420 training questions rewritten in five typing styles, before and after keystroke decoding and the ranking check.}\label{tab:var}\centering
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+ & No accent & Telex & VNI & Slang & Mixed & All\\\midrule
+Before & 0.959 & 0.850 & 0.764 & 0.998 & 0.955 & 0.902\\
+After & 0.969 & 0.993 & 0.976 & 0.998 & 0.959 & \textbf{0.974}\\\bottomrule
+\end{tabular}
+\end{table}
+
+To imitate a new industry, we hid four families of columns (imports, payments, lots, deliveries) from the system and asked the 190 questions that need them. Without open tables PA was $-0.879$ (\cwa{4}{171}{15}), nearly all wrong \texttt{unanswerable} answers. Open tables raised it to $-0.321$ (\cwa{36}{97}{57}).
+
+We also built a second code agent that inspects data over several steps. On 120 training questions whose measure we had hidden it reached \cwa{91}{6}{23} (PA 0.708), and an identical rerun gave \cwa{86}{6}{28}. We left it off in the submission, because the rules require the organizers' rerun to match the uploaded score within 0.03 and this stage was the least reproducible.
+
+\subsection{Typical errors}\label{sec:err}
+All three wrong answers on the training set are parsing errors with valid execution:
+\begin{itemize}
+\item \textbf{A particle read as a noun.} In an unaccented question about sales of digestive medicine, the final ``vay'' is the particle ``vậy''. Four of six samples read it as ``vay'' (loan) and added a debt filter: 177,400 instead of 19,741,500 VND. A later rule treats a sentence-final ``vay'' as the particle.
+\item \textbf{One value or a table.} ``Count every item in cups; how many cups were sold last week?'' has the answer 1594. Three samples gave the total and three gave a table per item. The tie went to the table.
+\item \textbf{Payment terms.} Asked for cash revenue and cash-on-delivery revenue, the samples found cash correctly but mapped ``COD'' to the shop's ``Ghi nợ'' (on credit) label. One sample noted that no COD label existed, and it was outvoted.
+\end{itemize}
+Both abstentions were questions whose correct answer is \texttt{unanswerable}: every sample wrote a sensible query, and the executor could not run it.
+
+\section{Leaderboard Results}\label{sec:lb}
+\subsection{Public test}
+\textbf{Our final Public score is 0.965, rank 125 in the small-model (SLM) ranking}, submitted on 16 November 2026 (Fig.~\ref{fig:lb}). Table~\ref{tab:lb} shows the progression. Counts are derived from the score and the number of abstentions.
+
+\begin{figure*}[t]\centering
+\begin{tikzpicture}
+\node[inner sep=0,anchor=south west](s){\includegraphics[width=0.92\textwidth,trim=70 340 78 0,clip]{figures/public_leaderboard.jpg}};
+\begin{scope}[x={(s.south east)},y={(s.north west)}]\draw[red,line width=1.1pt](0.002,0.098)rectangle(0.997,0.189);\end{scope}
+\end{tikzpicture}
+\caption{Public leaderboard on challenge.zalo.ai, captured on 29 December 2026. FITHCMUS-39 is at rank 125 (red outline added by us). The score columns are SLM ($\leq$15B, used for ranking), LLM ($>$15B) and APIs/Others. Our submitted system is the SLM entry, 0.965.}\label{fig:lb}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Public submissions of the $\leq$15B system.}\label{tab:lb}\centering
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrr@{}}\toprule
+Date & Main change & $C$\,/\,$W$\,/\,$A$ & PA\\\midrule
+30 Oct & First full pipeline & \cwa{533}{126}{341} & 0.407\\
+04 Nov & Loader and executor fixes & \cwa{695}{109}{196} & 0.586\\
+05 Nov & New roles, prompt, rescue & \cwa{828}{68}{104} & 0.760\\
+06 Nov & Re-parsing, more measures & \cwa{885}{38}{77} & 0.847\\
+08 Nov & Value hints, rule check & \cwa{889}{39}{72} & 0.850\\
+09 Nov & Composed measures & \cwa{896}{41}{63} & 0.855\\
+09 Nov & Gemma 4 12B, data fixes & \cwa{927}{30}{43} & 0.897\\
+16 Nov & Final code line, Ornith-1.5-9B & \cwa{982}{17}{1} & \textbf{0.965}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{This score is not an independent estimate.} From 4 November we inspected errors on Public questions to find general gaps, using two reference answer files: one made within the team, and later the output of a larger proprietary model that scored 1.0 on the leaderboard. After reading the organizers' FAQ of 9 November, which excludes the public test from development, we removed the logic derived from it on 12--13 November. On 16 November we again studied Public errors and restored several general industry features. No reference answer, question identifier or Public question text was placed in prompts, code or the image, and nothing was trained on them. Even so, the Public score reflects development on that set and should be read as optimistic.
+
+\subsection{Private test}\label{sec:priv}
+\textbf{Status: submitted in both rounds; no official score is available to us.} The portal lists our submissions at 23:28 on 20 November 2026 (round~1) and 23:27 on 27 November 2026 (round~2). Both private boards show only team names and submission times, ``in chronological order, not by score''. The figures in Table~\ref{tab:priv} are therefore our own estimates against \emph{unofficial} keys: a key for round~1 produced by a teammate with a large commercial model, and a candidate key for round~2 whose origin we could not verify. The exception is the submitted round-2 file, whose PA is 0 under any key because it contains only abstentions. Fig.~\ref{fig:gap} sets these results beside our earlier evaluations.
+
+\begin{table}[t]
+\caption{Private rounds, 500 questions each, scored against unofficial keys.}\label{tab:priv}\centering
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrr@{}}\toprule
+Run & $C$\,/\,$W$\,/\,$A$ & PA\\\midrule
+Round 1, submitted & \cwa{50}{387}{63} & $-0.674$\\
+\quad if every \texttt{unanswerable} abstained & \cwa{12}{63}{425} & $-0.102$\\\midrule
+Round 2, submitted (crash) & \cwa{0}{0}{500} & 0.000\\
+Round 2, after the crash fix & \cwa{92}{265}{143} & $-0.346$\\
+\quad if every \texttt{unanswerable} abstained & \cwa{83}{170}{247} & $-0.174$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[xbar stacked,height=62mm,bar width=8.5pt,xmin=0,xmax=100,
+ axis x line*=bottom,axis y line=none,xtick={0,25,50,75,100},xlabel={Share of questions (\%)},
+ tick label style={font=\scriptsize},label style={font=\footnotesize},enlarge y limits=0.09,
+ y dir=reverse,ytick=\empty,clip=false,xshift=0mm,
+ legend style={at={(0.5,1.02)},anchor=south,legend columns=3,draw=none,font=\footnotesize,/tikz/every even column/.append style={column sep=2.5mm}},
+ legend image code/.code={\path[#1](0mm,-0.7mm) rectangle (2.6mm,1.2mm);},
+ scale only axis,width=52mm]
+\addplot[fill=cok,draw=white,line width=0.8pt] coordinates{(99.8,0)(98.2,1)(96.3,2)(84.6,3)(61.1,4)(55.6,5)(18.4,6)(10.0,7)};
+\addplot[fill=cbad,draw=white,line width=0.8pt] coordinates{(0.1,0)(1.7,1)(2.2,2)(5.8,3)(14.8,4)(23.6,5)(53.0,6)(77.4,7)};
+\addplot[fill=cabs,draw=white,line width=0.8pt] coordinates{(0.1,0)(0.1,1)(1.5,2)(9.6,3)(24.1,4)(20.8,5)(28.6,6)(12.6,7)};
+\legend{Correct,Wrong,Abstain}
+\foreach \y/\l/\v in {0/Training/{+0.997},1/Public/{+0.965},2/{Renamed headers}/{+0.942},3/{Synthetic A, fresh}/{+0.788},4/{Synthetic C}/{+0.463},5/{Synthetic B}/{+0.319},6/{Private 2, fixed}/{$-$0.346},7/{Private 1}/{$-$0.674}}{
+ \edef\tmp{\noexpand\node[anchor=east,font=\noexpand\scriptsize]at(axis cs:-1.5,\y){\l};\noexpand\node[anchor=west,font=\noexpand\scriptsize]at(axis cs:101,\y){\v};}\tmp}
+\end{axis}
+\end{tikzpicture}
+\caption{Outcome shares by evaluation set, with PA at the right. Familiar data is at the top. Private bars use unofficial keys, and Public counts are derived from the score.}\label{fig:gap}
+\end{figure}
+
+\textbf{Round 1: false claims that data is missing.} The system answered \texttt{unanswerable} 362 times, and 324 of those questions have an answer in the key. Of these, 154 concern businesses our schema does not model, such as school grades, attendance, household expenses and pawn loans. The other 170 come from ordinary shops whose files we failed to normalize, for example sixteen monthly order exports or a point-of-sale database. With no sales table, the parser was told that revenue questions could not be answered, and it wrote \texttt{unanswerable} instead of \texttt{unsupported}. We had a guard that withheld such claims in unfamiliar businesses, but we had tied it to the optional code agent, and it had no effect once the agent was switched off. Abstaining on all of them would have raised PA from $-0.674$ to about $-0.10$.
+
+\textbf{Round 2: a crash.} The new rulebook lists some industries twice, once under industry rules and again in a glossary. Our rulebook reader treated a repeated heading as an error and stopped before the first question. The default file of 500 abstentions was all that remained, and it is what we submitted, since it is the true output of our submitted image. A small fix (included in the repository) lets the run finish, but it scores $-0.346$. In this case the crash scored better than the working system.
+
+\textbf{Agreement stops meaning confidence.} Table~\ref{tab:vote} compares vote agreement and correctness. On training data a unanimous vote is practically always right. In round~2 it is right 36\% of the time for ordinary answers and 10\% for \texttt{unanswerable}. The samples share one prompt, one table profile and one executor, so when a table is misread, they all agree on the same wrong number. No agreement threshold could have made this run positive: keeping only unanimous ordinary answers still gives \cwa{73}{129}{298}, or $-0.112$.
+
+\begin{table}[t]
+\caption{Precision by vote agreement: correct answers / answers given.}\label{tab:vote}\centering
+\begin{tabular}{@{}llrr@{}}\toprule
+Answer & Winning share & Training & Private 2\\\midrule
+Ordinary & below 60\% & 7/8 & 1/16\\
+ & 60\% to 99\% & 45/46 & 9/35\\
+ & unanimous & 2875/2876 & 73/202\\\midrule
+\texttt{unanswerable} & below 100\% & --- & 0/13\\
+ & unanimous & 68/68 & 9/91\\\bottomrule
+\end{tabular}
+\end{table}
+
+Results also varied widely by business in round~2. The system was perfect on a flat payroll file (12/12) and good on a point-of-sale export (\cwa{31}{4}{20}), but got 29 of 30 questions wrong on a teacher's grade book spread over several workbooks.
+
+\section{Runtime and Reproducibility}
+The Docker image contains the weights and needs no network. On a rented machine with two RTX 5090 cards, engine start took about 5 minutes and we projected 1.3 hours for 500 questions from a partial run. That projection was optimistic for unfamiliar data, where more questions trigger rescue samples: on a single RTX PRO 6000 the rounds took 4.4 hours (15,844\,s) and 3.0 hours (10,681\,s, fixed version). A hard stop at 21,000\,s protects the 6-hour limit. In the partial run on the rented machine, 931 of 957 answers were identical to those from the other GPU type. The remaining differences come from sampling and batching, a risk we had measured early: with single samples, changing only the batch size altered 28\% of question scores.
+
+\section{Limitations}\label{sec:lim}
+\begin{enumerate}
+\item \textbf{``Cannot express'' is confused with ``not in the data''.} This caused most of the round-1 loss. An \texttt{unanswerable} should require positive evidence that the concept is absent from every file, and everything else should abstain.
+\item \textbf{A closed schema.} Canonical tables describe shops that sell goods. Schools, payrolls and rentals fit only through \texttt{raw}, which covers one aggregation with a simple join. Multi-step questions, such as finding the best customer and then that customer's last order, are largely out of reach.
+\item \textbf{No calibrated confidence.} Votes are not independent. A useful estimate needs signals from outside the sampling loop, such as how completely the files were normalized or whether a second method agrees.
+\item \textbf{Validation too close to development.} We tuned on 30 businesses until training errors were nearly gone. Synthetic sets with new industries came only in the last two days, and we fixed errors on them instead of treating first-contact scores as the estimate.
+\item \textbf{Fragile input handling.} One strict check on headings stopped a whole run. Each step should degrade to a simpler path, and tests should mutate the rulebook as well as the tables.
+\item \textbf{Many hand-written rules.} Repairs and guards accumulated and are costly to maintain. Some came from inspecting Public errors.
+\item \textbf{Incomplete evidence.} The final model was not compared with Gemma~4 under equal conditions, and private results rest on unofficial keys.
+\end{enumerate}
+
+The next version would load each business into SQLite, infer joins from overlapping values, and let a model write SQL, which can express the multi-step questions our language cannot. Text-to-SQL research~\cite{spider,picard,bird} offers methods for schema linking and constrained decoding. Rulebook definitions would become SQL views, keeping the part of our design that worked.
+
+\section{Team Contributions}
+Table~\ref{tab:contrib} lists each member's work.
+\begin{table}[t]
+\caption{Member contributions.}\label{tab:contrib}\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\columnwidth}>{\raggedright\arraybackslash}p{0.67\columnwidth}@{}}\toprule
+Member & Tasks\\\midrule
+Nguyễn Ngọc Khoa & Query language and executor; table normalizer and LLM column roles; evaluation protocol, baseline agent and ablations up to 9 November; abstention guards and rescue sampling; Kaggle infrastructure; Public submissions of 30 October to 9 November; Gemma~4 evaluation.\\\addlinespace
+Lưu Thượng Hồng & Code-agent experiments; repair, contract check and validated vote; two-draw parsing with Ornith-1.5-9B; typing-style, header and synthetic-industry tests; removal of Public-derived logic; Docker image; final Public file; private-round runs and failure analysis.\\\addlinespace
+Nguyễn Thiên Ấn & \workAn\\\addlinespace
+Lê Nguyên Khang & \workKhang\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Models, Data and Tools}
+\textbf{Model in the submission:} Ornith-1.5-9B~\cite{ornith}. \textbf{Evaluated only:} Qwen3-8B~\cite{qwen3}, Qwen3.5-9B~\cite{qwen35} and Gemma~4 12B~\cite{gemma4}. \textbf{Data:} the ZAIC 2026 DataMate training split~\cite{zaic}, which supplies the worked examples, and our own synthetic businesses, used for validation only. \textbf{Software:} vLLM~\cite{vllm}, PyTorch, pandas~\cite{pandas}, Triton~\cite{triton}, uv, pytest and Docker. \textbf{Compute:} Kaggle T4, marimo molab and a rented machine with two RTX 5090 cards. \textbf{AI assistance:} we used Claude Code to write and review code, to generate the synthetic businesses, to run experiments and to draft this report.
+
+\textbf{Repository.} The repository holds the code, pinned dependencies (\texttt{pyproject.toml}, \texttt{uv.lock}), Dockerfile and inference script. Competition data and weights are excluded; the README explains how to obtain them and how to rebuild the prompt files from the training split.
+
+\section{Conclusion}
+Separating translation from computation let a 9B model reach 0.997 on familiar businesses and 0.965 on the Public leaderboard. The private rounds showed the limits of that result. A closed query language fails on new kinds of business, and a system that mistakes its own limits for gaps in the data fails with confidence. For a metric that punishes wrong answers, knowing which questions lie outside the system's competence mattered more than the last points of accuracy inside it.
+
+\bibliographystyle{IEEEtran}
+\begin{thebibliography}{10}
+\bibitem{zaic} Zalo AI, ``Zalo AI Challenge 2026: DataMate -- Talking to your data through agentic AI,'' 2026. [Online]. Available: \url{https://challenge.zalo.ai/portal/datamate}
+\bibitem{chow} C. K. Chow, ``On optimum recognition error and reject tradeoff,'' \emph{IEEE Trans. Inf. Theory}, vol. 16, no. 1, pp. 41--46, 1970.
+\bibitem{geifman} Y. Geifman and R. El-Yaniv, ``Selective classification for deep neural networks,'' in \emph{Proc. NeurIPS}, 2017.
+\bibitem{ornith} Ornith AI, ``Ornith-1.5-9B,'' model card, 2026. [Online]. Available: \url{https://huggingface.co/ornith-ai/Ornith-1.5-9B}
+\bibitem{vllm} W. Kwon \emph{et al.}, ``Efficient memory management for large language model serving with PagedAttention,'' in \emph{Proc. SOSP}, 2023.
+\bibitem{qwen3} A. Yang \emph{et al.}, ``Qwen3 technical report,'' arXiv:2505.09388, 2025.
+\bibitem{qwen35} Qwen Team, ``Qwen3.5-9B,'' model card, 2026. [Online]. Available: \url{https://huggingface.co/Qwen/Qwen3.5-9B}
+\bibitem{mcnemar} Q. McNemar, ``Note on the sampling error of the difference between correlated proportions or percentages,'' \emph{Psychometrika}, vol. 12, no. 2, pp. 153--157, 1947.
+\bibitem{gemma4} Gemma Team, ``Gemma 4 technical report,'' arXiv:2607.02770, 2026.
+\bibitem{qlora} T. Dettmers, A. Pagnoni, A. Holtzman, and L. Zettlemoyer, ``QLoRA: Efficient finetuning of quantized LLMs,'' in \emph{Proc. NeurIPS}, 2023.
+\bibitem{selfcons} X. Wang \emph{et al.}, ``Self-consistency improves chain of thought reasoning in language models,'' in \emph{Proc. ICLR}, 2023.
+\bibitem{mbrexec} F. Shi, D. Fried, M. Ghazvininejad, L. Zettlemoyer, and S. I. Wang, ``Natural language to code translation with execution,'' in \emph{Proc. EMNLP}, 2022.
+\bibitem{lever} A. Ni \emph{et al.}, ``LEVER: Learning to verify language-to-code generation with execution,'' in \emph{Proc. ICML}, 2023.
+\bibitem{spider} T. Yu \emph{et al.}, ``Spider: A large-scale human-labeled dataset for complex and cross-domain semantic parsing and text-to-SQL task,'' in \emph{Proc. EMNLP}, 2018.
+\bibitem{picard} T. Scholak, N. Schucher, and D. Bahdanau, ``PICARD: Parsing incrementally for constrained auto-regressive decoding from language models,'' in \emph{Proc. EMNLP}, 2021.
+\bibitem{bird} J. Li \emph{et al.}, ``Can LLM already serve as a database interface? A big bench for large-scale database grounded text-to-SQLs,'' in \emph{Proc. NeurIPS}, 2023.
+\bibitem{pandas} W. McKinney, ``Data structures for statistical computing in Python,'' in \emph{Proc. 9th Python in Science Conf.}, 2010, pp. 56--61.
+\bibitem{triton} P. Tillet, H. T. Kung, and D. Cox, ``Triton: An intermediate language and compiler for tiled neural network computations,'' in \emph{Proc. MAPL}, 2019, pp. 10--19.
+\end{thebibliography}
+\end{document}

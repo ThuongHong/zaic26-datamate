@@ -1,0 +1,64 @@
+{"id": "q_s2_moto_1", "type": "number", "answer": 19230000, "alias": []}
+{"id": "q_s2_moto_2", "type": "number", "answer": 49, "alias": []}
+{"id": "q_s2_moto_3", "type": "string", "answer": "Vision", "alias": []}
+{"id": "q_s2_moto_4", "type": "list", "answer": ["59F1-106.06", "59F1-100.00", "59F1-101.01"], "alias": []}
+{"id": "q_s2_moto_5", "type": "percent", "answer": 6.78, "alias": []}
+{"id": "q_s2_moto_6", "type": "number", "answer": 2200000, "alias": []}
+{"id": "q_s2_moto_7", "type": "number", "answer": 5, "alias": []}
+{"id": "q_s2_moto_8", "type": "unanswerable", "reason": "File không có sổ chi phí hay dữ liệu sửa xe nên không tính được lãi ròng."}
+{"id": "q_s2_hocthem_1", "type": "number", "answer": 91800000, "alias": []}
+{"id": "q_s2_hocthem_2", "type": "number", "answer": 23, "alias": []}
+{"id": "q_s2_hocthem_3", "type": "string", "answer": "Tiếng Anh giao tiếp B1", "alias": []}
+{"id": "q_s2_hocthem_4", "type": "list", "answer": ["Lê Hoàng An", "Nguyễn Minh Vy", "Nguyễn Thu Vy"], "alias": []}
+{"id": "q_s2_hocthem_5", "type": "percent", "answer": 10.26, "alias": []}
+{"id": "q_s2_hocthem_6", "type": "number", "answer": 41400000, "alias": []}
+{"id": "q_s2_hocthem_7", "type": "number", "answer": 370, "alias": []}
+{"id": "q_s2_hocthem_8", "type": "unanswerable", "reason": "File không ghi điểm số của học viên nên không xác định được."}
+{"id": "q_s2_nhakhoa_1", "type": "number", "answer": 21408000, "alias": []}
+{"id": "q_s2_nhakhoa_2", "type": "number", "answer": 45, "alias": []}
+{"id": "q_s2_nhakhoa_3", "type": "string", "answer": "Nguyễn Thị Hạnh", "alias": []}
+{"id": "q_s2_nhakhoa_4", "type": "list", "answer": ["Nhổ răng khôn", "Tẩy trắng răng", "Lấy cao răng"], "alias": []}
+{"id": "q_s2_nhakhoa_5", "type": "percent", "answer": 8.38, "alias": []}
+{"id": "q_s2_nhakhoa_6", "type": "number", "answer": 1034500, "alias": []}
+{"id": "q_s2_nhakhoa_7", "type": "number", "answer": 62479000, "alias": []}
+{"id": "q_s2_nhakhoa_8", "type": "unanswerable", "reason": "File không ghi giới tính bệnh nhân nên không đếm được theo giới tính."}
+{"id": "q_s2_tiemvang_1", "type": "number", "answer": 318144000, "alias": []}
+{"id": "q_s2_tiemvang_2", "type": "number", "answer": 17, "alias": []}
+{"id": "q_s2_tiemvang_3", "type": "string", "answer": "Vàng 24K", "alias": []}
+{"id": "q_s2_tiemvang_4", "type": "list", "answer": ["Vàng 24K", "Vòng tay 24K", "Vàng 18K"], "alias": []}
+{"id": "q_s2_tiemvang_5", "type": "percent", "answer": 10.14, "alias": []}
+{"id": "q_s2_tiemvang_6", "type": "number", "answer": 11.5, "alias": []}
+{"id": "q_s2_tiemvang_7", "type": "number", "answer": 7241000, "alias": []}
+{"id": "q_s2_tiemvang_8", "type": "unanswerable", "reason": "File không có sổ chi phí hay tiền thuê mặt bằng nên không tính được lãi ròng."}
+{"id": "q_s2_giatui_1", "type": "number", "answer": 219.0, "alias": []}
+{"id": "q_s2_giatui_2", "type": "number", "answer": 46, "alias": []}
+{"id": "q_s2_giatui_3", "type": "string", "answer": "Giặt sấy", "alias": []}
+{"id": "q_s2_giatui_4", "type": "list", "answer": ["Giặt sấy", "Giặt hấp", "Giặt thường"], "alias": []}
+{"id": "q_s2_giatui_5", "type": "percent", "answer": 26.31, "alias": []}
+{"id": "q_s2_giatui_6", "type": "number", "answer": 18, "alias": []}
+{"id": "q_s2_giatui_7", "type": "number", "answer": 4, "alias": []}
+{"id": "q_s2_giatui_8", "type": "unanswerable", "reason": "File không có cột khách hàng nên không xác định được khách giặt nhiều nhất."}
+{"id": "q_s2_gasnuoc_1", "type": "number", "answer": 27450000, "alias": []}
+{"id": "q_s2_gasnuoc_2", "type": "number", "answer": 40, "alias": []}
+{"id": "q_s2_gasnuoc_3", "type": "string", "answer": "Tiệm sửa xe Hải", "alias": []}
+{"id": "q_s2_gasnuoc_4", "type": "list", "answer": ["Nước 20L", "Gas 12kg", "Gas 6kg"], "alias": []}
+{"id": "q_s2_gasnuoc_5", "type": "percent", "answer": 31.7, "alias": []}
+{"id": "q_s2_gasnuoc_6", "type": "number", "answer": 260, "alias": []}
+{"id": "q_s2_gasnuoc_7", "type": "number", "answer": 239, "alias": []}
+{"id": "q_s2_gasnuoc_8", "type": "unanswerable", "reason": "File không ghi xe giao hàng hay số km nên không trả lời được."}
+{"id": "q_s2_thoitrang_1", "type": "number", "answer": 35100000, "alias": []}
+{"id": "q_s2_thoitrang_2", "type": "number", "answer": 59, "alias": []}
+{"id": "q_s2_thoitrang_3", "type": "string", "answer": "Váy midi", "alias": []}
+{"id": "q_s2_thoitrang_4", "type": "list", "answer": ["Đen", "Trắng", "Be"], "alias": []}
+{"id": "q_s2_thoitrang_5", "type": "percent", "answer": 10.08, "alias": []}
+{"id": "q_s2_thoitrang_6", "type": "number", "answer": 15810000, "alias": []}
+{"id": "q_s2_thoitrang_7", "type": "number", "answer": 12, "alias": []}
+{"id": "q_s2_thoitrang_8", "type": "unanswerable", "reason": "File không có cột khách hàng nên không xác định được khách mua nhiều nhất."}
+{"id": "q_s2_thucung_1", "type": "number", "answer": 6210000, "alias": []}
+{"id": "q_s2_thucung_2", "type": "number", "answer": 21, "alias": []}
+{"id": "q_s2_thucung_3", "type": "string", "answer": "Mèo", "alias": []}
+{"id": "q_s2_thucung_4", "type": "list", "answer": ["Dại", "3 bệnh mèo", "7 bệnh chó"], "alias": []}
+{"id": "q_s2_thucung_5", "type": "percent", "answer": 50.36, "alias": []}
+{"id": "q_s2_thucung_6", "type": "number", "answer": 3, "alias": []}
+{"id": "q_s2_thucung_7", "type": "number", "answer": 3, "alias": []}
+{"id": "q_s2_thucung_8", "type": "unanswerable", "reason": "File không ghi bác sĩ thú y phụ trách nên không xác định được."}

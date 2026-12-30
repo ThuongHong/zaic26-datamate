@@ -1,0 +1,14 @@
+data
+runs
+models
+kernels
+.env*
+.venv
+.git
+.scratch
+.pytest_cache
+.ruff_cache
+__pycache__
+*.pyc
+HANDOFF.md
+report

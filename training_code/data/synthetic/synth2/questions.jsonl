@@ -1,0 +1,64 @@
+{"id": "q_s2_moto_1", "business_id": "syn_moto", "question": "thang 3 cho thue xe duoc bao nhieu tien vay shop", "as_of_date": "2026-06-30"}
+{"id": "q_s2_moto_2", "business_id": "syn_moto", "question": "Tháng 4 có bao nhiêu phiếu thuê xe không huỷ?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_moto_3", "business_id": "syn_moto", "question": "Từ đầu năm tới nay loại xe nào được thuê nhiều lần nhất?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_moto_4", "business_id": "syn_moto", "question": "Quý 2 có 3 biển số nào có tiền thuê cao nhất?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_moto_5", "business_id": "syn_moto", "question": "Tháng 5 tỉ lệ phiếu bị huỷ là bao nhiêu phần trăm?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_moto_6", "business_id": "syn_moto", "question": "Tháng 5 tổng tiền phí trễ trả xe thu được là bao nhiêu?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_moto_7", "business_id": "syn_moto", "question": "hôm 15/6 có bao nhiêu xe đang được thuê ra ngoài?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_moto_8", "business_id": "syn_moto", "question": "Tháng 5 cửa hàng lãi ròng bao nhiêu sau khi trừ tiền sửa xe?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_hocthem_1", "business_id": "syn_hocthem", "question": "Tháng 3 tổng học phí các học viên đăng ký là bao nhiêu?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_hocthem_2", "business_id": "syn_hocthem", "question": "tháng 4 co bao nhieu hoc vien dang ky moi", "as_of_date": "2026-06-30"}
+{"id": "q_s2_hocthem_3", "business_id": "syn_hocthem", "question": "Lớp nào đang đông học viên nhất?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_hocthem_4", "business_id": "syn_hocthem", "question": "3 học viên nợ học phí nhiều nhất là ai?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_hocthem_5", "business_id": "syn_hocthem", "question": "Quý 2 tỉ lệ đăng ký bị huỷ là bao nhiêu %?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_hocthem_6", "business_id": "syn_hocthem", "question": "Học viên đăng ký trong tháng 2 còn nợ học phí bao nhiêu tiền?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_hocthem_7", "business_id": "syn_hocthem", "question": "lớp IELTS 6.5 K12 còn lại bao nhiêu buổi chưa học tính đến hết hôm nay?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_hocthem_8", "business_id": "syn_hocthem", "question": "Giáo viên nào dạy học viên đạt điểm IELTS cao nhất?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_nhakhoa_1", "business_id": "syn_nhakhoa", "question": "tháng 2 phòng khám thu được bao nhiêu tiền?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_nhakhoa_2", "business_id": "syn_nhakhoa", "question": "Tháng 5 có bao nhiêu lượt khám?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_nhakhoa_3", "business_id": "syn_nhakhoa", "question": "Bác sĩ nào làm doanh thu cao nhất từ đầu năm?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_nhakhoa_4", "business_id": "syn_nhakhoa", "question": "3 dịch vụ được làm nhiều lượt nhất từ đầu năm là gì?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_nhakhoa_5", "business_id": "syn_nhakhoa", "question": "Quý 1 trám răng chiếm bao nhiêu % doanh thu?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_nhakhoa_6", "business_id": "syn_nhakhoa", "question": "tháng 4 hoa hồng của bác sĩ Trần Minh Quân là bao nhiêu?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_nhakhoa_7", "business_id": "syn_nhakhoa", "question": "hôm nay khách còn nợ bao nhiêu tiền chưa trả?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_nhakhoa_8", "business_id": "syn_nhakhoa", "question": "Tháng 3 có bao nhiêu bệnh nhân mới theo giới tính?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_tiemvang_1", "business_id": "syn_tiemvang", "question": "tháng 3 tiệm bán ra được bao nhiêu tiền vàng?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_tiemvang_2", "business_id": "syn_tiemvang", "question": "Tháng 5 có bao nhiêu giao dịch mua vào?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_tiemvang_3", "business_id": "syn_tiemvang", "question": "Từ đầu năm loại vàng nào có tổng số chỉ giao dịch nhiều nhất?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_tiemvang_4", "business_id": "syn_tiemvang", "question": "3 loại vàng có tiền công cao nhất từ đầu năm là gì?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_tiemvang_5", "business_id": "syn_tiemvang", "question": "Quý 2 giao dịch đổi chiếm bao nhiêu % (không tính đơn huỷ)?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_tiemvang_6", "business_id": "syn_tiemvang", "question": "tháng 4 bán ra trừ mua vào được bao nhiêu chỉ vàng?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_tiemvang_7", "business_id": "syn_tiemvang", "question": "giá mua vào vàng SJC ngày 15/6 là bao nhiêu?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_tiemvang_8", "business_id": "syn_tiemvang", "question": "Tháng 5 tiệm lãi ròng bao nhiêu sau tiền thuê mặt bằng?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_giatui_1", "business_id": "syn_giatui", "question": "tháng 2 shop giặt được tổng bao nhiêu kg?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_giatui_2", "business_id": "syn_giatui", "question": "Tháng 4 có bao nhiêu phiếu nhận đồ?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_giatui_3", "business_id": "syn_giatui", "question": "Dịch vụ nào có nhiều phiếu nhất từ đầu năm?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_giatui_4", "business_id": "syn_giatui", "question": "3 dịch vụ giặt nhiều kg nhất là gì?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_giatui_5", "business_id": "syn_giatui", "question": "Quý 2 giặt sấy chiếm bao nhiêu % số kg?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_giatui_6", "business_id": "syn_giatui", "question": "tháng 3 có bao nhiêu phiếu trả quá hẹn?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_giatui_7", "business_id": "syn_giatui", "question": "hôm 15/6 có bao nhiêu phiếu đang giặt chưa trả?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_giatui_8", "business_id": "syn_giatui", "question": "Khách nào giặt nhiều đồ nhất?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_gasnuoc_1", "business_id": "syn_gasnuoc", "question": "tháng 3 bán được bao nhiêu tiền gas nước?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_gasnuoc_2", "business_id": "syn_gasnuoc", "question": "tháng 5 có bao nhiêu đơn giao?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_gasnuoc_3", "business_id": "syn_gasnuoc", "question": "Khách nào mua nhiều bình nhất?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_gasnuoc_4", "business_id": "syn_gasnuoc", "question": "3 loại bình được giao nhiều nhất là gì?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_gasnuoc_5", "business_id": "syn_gasnuoc", "question": "Quý 1 gas 12kg chiếm bao nhiêu % số bình giao?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_gasnuoc_6", "business_id": "syn_gasnuoc", "question": "hiện tại còn bao nhiêu vỏ bình đang ở khách?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_gasnuoc_7", "business_id": "syn_gasnuoc", "question": "hôm 15/6 đang có bao nhiêu vỏ ở khách?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_gasnuoc_8", "business_id": "syn_gasnuoc", "question": "Xe nào giao hàng nhiều km nhất?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_thoitrang_1", "business_id": "syn_thoitrang", "question": "tháng 2 doanh thu thuần là bao nhiêu sau đổi trả?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_thoitrang_2", "business_id": "syn_thoitrang", "question": "Tháng 4 có bao nhiêu dòng bán?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_thoitrang_3", "business_id": "syn_thoitrang", "question": "Mặt hàng nào bán chạy nhất?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_thoitrang_4", "business_id": "syn_thoitrang", "question": "3 màu bán được nhiều nhất từ đầu năm là gì?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_thoitrang_5", "business_id": "syn_thoitrang", "question": "Quý 1 đổi trả chiếm bao nhiêu % số lượng bán?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_thoitrang_6", "business_id": "syn_thoitrang", "question": "tháng 3 lãi gộp là bao nhiêu?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_thoitrang_7", "business_id": "syn_thoitrang", "question": "ngày 15/6 bán được bao nhiêu cái?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_thoitrang_8", "business_id": "syn_thoitrang", "question": "Khách nào mua nhiều đồ nhất?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_thucung_1", "business_id": "syn_thucung", "question": "tháng 2 tiền spa cho thú cưng thu được bao nhiêu?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_thucung_2", "business_id": "syn_thucung", "question": "Tháng 4 có bao nhiêu lượt tiêm phòng?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_thucung_3", "business_id": "syn_thucung", "question": "Loại thú nào được đưa đến nhiều nhất?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_thucung_4", "business_id": "syn_thucung", "question": "3 vaccine tiêm nhiều mũi nhất từ đầu năm là gì?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_thucung_5", "business_id": "syn_thucung", "question": "Quý 2 lịch spa chiếm bao nhiêu % tổng lịch?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_thucung_6", "business_id": "syn_thucung", "question": "trong 14 ngày tới có bao nhiêu thú cần tái tiêm?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_thucung_7", "business_id": "syn_thucung", "question": "ngày 15/6 có bao nhiêu lịch hẹn?", "as_of_date": "2026-06-30"}
+{"id": "q_s2_thucung_8", "business_id": "syn_thucung", "question": "Bác sĩ thú y nào khám nhiều nhất?", "as_of_date": "2026-06-30"}

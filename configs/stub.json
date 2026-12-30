@@ -1,0 +1,1 @@
+{"backend": "echo", "model": "stub", "prompt_version": "p1-v1", "max_turns": 3, "arms": [{"name": "P-q35", "thinking": true, "fewshot": "template", "samples": 3, "rescue": [4, 7]}], "g3": false}

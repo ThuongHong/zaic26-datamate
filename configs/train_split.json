@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "source_role": "provided_train",
+  "seed": 42,
+  "method": "5000 fixed-seed business permutations; minimize answer-type marginal imbalance",
+  "source_sha256": {
+    "questions.jsonl": "b258ebd978a6d51b3b0b431b26926f958e56522beeb7da2984fea8333e21cec1",
+    "answers.jsonl": "0b5fe9d13edf5fae306bda9cafaf699c06b639846c8e1d9e41c39a86d1160b3d",
+    "rulebook.md": "740267bccba29df70f745bc39968bbec5b3e62dada2c858c45314f3ec723d113",
+    "calendar.csv": "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+  },
+  "partitions": {
+    "development": [
+      "biz_101",
+      "biz_102",
+      "biz_104",
+      "biz_105",
+      "biz_106",
+      "biz_107",
+      "biz_108",
+      "biz_110",
+      "biz_111",
+      "biz_112",
+      "biz_116",
+      "biz_117",
+      "biz_118",
+      "biz_120",
+      "biz_122",
+      "biz_123",
+      "biz_124",
+      "biz_125",
+      "biz_126",
+      "biz_128",
+      "biz_130"
+    ],
+    "validation": [
+      "biz_103",
+      "biz_113",
+      "biz_115",
+      "biz_127"
+    ],
+    "holdout": [
+      "biz_109",
+      "biz_114",
+      "biz_119",
+      "biz_121",
+      "biz_129"
+    ]
+  }
+}

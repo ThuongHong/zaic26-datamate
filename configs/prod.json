@@ -1,0 +1,35 @@
+{
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-9B",
+  "tp": 2,
+  "dtype": "half",
+  "quantization": null,
+  "max_model_len": 16384,
+  "max_tokens": 4096,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "enable_thinking": true,
+  "seed": 0,
+  "gpu_memory_utilization": 0.9,
+  "vllm_spec": "vllm==0.32.0",
+  "engine_kwargs": {
+    "limit_mm_per_prompt": {
+      "image": 0,
+      "video": 0
+    }
+  },
+  "arms": [
+    {
+      "name": "P-q35",
+      "thinking": true,
+      "fewshot": "template",
+      "samples": 3,
+      "rescue": [
+        4,
+        7
+      ]
+    }
+  ],
+  "g3": true
+}

@@ -1,0 +1,12 @@
+# Extra Kaggle accounts for scripts/kaggle_run.sh. Append to .env, then fill in:
+#   (echo; cat scripts/kaggle-accounts.example) >> .env    # leading echo: .env may lack a final newline
+# Account 1 is the KAGGLE_USERNAME / KAGGLE_API_TOKEN pair already in .env.
+# Each extra account: phone-verified (needed for GPU + internet), token from kaggle.com/settings -> API,
+# and the private dataset datamate-data shared with it (dataset page -> Share -> add the username).
+# Leave unused pairs empty; they are skipped. Never commit .env.
+KAGGLE_USERNAME_2=
+KAGGLE_API_TOKEN_2=
+KAGGLE_USERNAME_3=
+KAGGLE_API_TOKEN_3=
+KAGGLE_USERNAME_4=
+KAGGLE_API_TOKEN_4=

@@ -1,0 +1,108 @@
+{
+ "train_sha256": {
+  "rulebook.md": "740267bccba29df70f745bc39968bbec5b3e62dada2c858c45314f3ec723d113",
+  "calendar.csv": "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+ },
+ "calendar": [
+  "training_code/data/synthetic/synall/split",
+  "training_code/data/synthetic/synf/split",
+  "training_code/data/synthetic/synh/split",
+  "training_code/data/synthetic/synth",
+  "training_code/data/synthetic/synth2",
+  "training_code/data/synthetic/synth3",
+  "training_code/data/synthetic/synth3_held",
+  "training_code/data/synthetic/synth4",
+  "training_code/data/synthetic/synth4_held"
+ ],
+ "rulebook": {
+  "v1": {
+   "sha256": "22623d8117b4d2c48ec522828de873281f1e4c95a444e83108e3c189323da4b3",
+   "dirs": [
+    "training_code/data/synthetic/synall/split",
+    "training_code/data/synthetic/synf/split",
+    "training_code/data/synthetic/synh/split"
+   ],
+   "parts": [
+    [
+     0,
+     96
+    ],
+    "### Spa\n| Luật | Mặc định |\n|---|---|\n| Doanh thu dịch vụ | tổng cột **Tiền** của các phiếu không huỷ, theo ngày trên phiếu |\n| Lượt khách | số phiếu không huỷ, theo ngày trên phiếu |\n| Hoa hồng thợ | tổng **Tiền** các phiếu không huỷ của thợ nhân với **Hoa hồng (%)** của thợ trong `nhan_vien.csv`, làm tròn về đồng |\n\n### Homestay\n| Luật | Mặc định |\n|---|---|\n| Đêm phòng | số đêm từ **Ngày nhận** đến trước **Ngày trả** (ngày trả không tính) rơi trong kỳ, của đặt không huỷ |\n| Doanh thu phòng | **Giá/đêm** nhân với đêm phòng trong kỳ, cộng theo đặt không huỷ |\n| Phòng đang có khách ngày D | đặt không huỷ có Ngày nhận ≤ D < Ngày trả; đếm số phòng khác nhau |\n\n### Gym\n| Luật | Mặc định |\n|---|---|\n| Hội viên còn hiệu lực ngày D | phiếu không huỷ có Ngày bắt đầu ≤ D ≤ Ngày hết hạn |\n| Hội viên mới | phiếu không huỷ có Ngày bắt đầu trong kỳ; mỗi phiếu (Mã HV) là một hội viên mới |\n| Phí thu trong kỳ | tổng cột **Phí** của phiếu không huỷ có Ngày bắt đầu trong kỳ |\n\n### Karaoke\n| Luật | Mặc định |\n|---|---|\n| Giờ hát | Giờ ra trừ Giờ vào, tính bằng giờ (1 giờ 30 phút là 1,5), phiên không huỷ |\n| Doanh thu phòng | **Tiền giờ** cộng **Tiền đồ uống** của phiên không huỷ |\n| Phòng đang có khách ngày D | số phòng khác nhau có phiên không huỷ ghi ngày D |\n\n### Cho thuê xe máy\n| Luật | Mặc định |\n|---|---|\n| Phí trễ | Trả xe sau ngày trả dự kiến: 50.000 đ mỗi ngày trễ, tính theo ngày trả thực tế trừ ngày trả dự kiến; không trễ thì 0. Tính theo ngày trả thực tế trong kỳ |\n| Xe đang thuê ngày D | Phiếu có ngày thuê từ D trở về trước và chưa trả hoặc trả sau D; phiếu huỷ không tính |\n| Tiền thuê | Số tiền ghi trên phiếu; phiếu huỷ không tính vào tiền, số phiếu, phí trễ |\n\n### Trung tâm học thêm\n| Luật | Mặc định |\n|---|---|\n| Số buổi còn lại | Số buổi mua trừ số buổi đã học, của đăng ký không huỷ; tính đến hết ngày được hỏi |\n| Nợ học phí | Học phí trừ số đã đóng, không âm; tính trên đăng ký không huỷ |\n| Đăng ký huỷ | Dòng ghi huỷ không tính vào học viên, học phí, số buổi, nợ |\n\n### Phòng khám nha khoa\n| Luật | Mặc định |\n|---|---|\n| Hoa hồng bác sĩ | Số tiền của lượt nhân % hoa hồng ghi trên lượt, làm tròn về đồng từng lượt, rồi cộng theo bác sĩ |\n| Còn nợ | Số tiền trừ đã thanh toán của lượt; lượt huỷ không tính |\n| Lượt huỷ | Không tính vào doanh thu, số lượt khám, hoa hồng |\n\n### Tiệm vàng\n| Luật | Mặc định |\n|---|---|\n| Chênh vàng bán ra − mua vào | Tổng số chỉ của giao dịch bán ra trừ tổng số chỉ của giao dịch mua vào trong kỳ; không tính giao dịch đổi và giao dịch huỷ |\n| Thành tiền giao dịch | Số chỉ × giá/chỉ + tiền công, làm tròn về đồng |\n| Giá vàng ngày D | Giá ghi trong bảng giá vàng của đúng ngày D |\n\n### Giặt ủi\n| Luật | Mặc định |\n|---|---|\n| Trả sau hẹn | Ngày trả lớn hơn ngày hẹn trả; phiếu chưa trả không tính |\n| Phiếu đang giặt ngày D | Phiếu có ngày nhận từ D trở về trước và chưa trả hoặc trả sau D; phiếu huỷ không tính |\n| Phiếu huỷ | Ghi chú huỷ: không tính kg, số phiếu, tiền |\n\n### Giao gas và nước bình\n| Luật | Mặc định |\n|---|---|\n| Vỏ đang ở khách | Tổng số bình giao trừ tổng số vỏ thu về, tính đến hết ngày được hỏi; đơn huỷ không tính |\n| Thành tiền đơn | Số bình giao nhân đơn giá, không gồm cọc vỏ |\n| Đơn huỷ | Không tính vào doanh thu, số bình, số vỏ |\n\n### Shop thời trang\n| Luật | Mặc định |\n|---|---|\n| Doanh thu thuần | Tiền dòng bán trừ tiền dòng đổi trả trong kỳ; không tính dòng huỷ |\n| Lãi gộp | Doanh thu thuần trừ giá vốn: (số lượng bán − số lượng đổi trả) × giá vốn trong danh mục sản phẩm |\n| Tỉ lệ đổi trả | Số lượng đổi trả chia số lượng bán, nhân 100, làm tròn 2 chữ số thập phân |\n\n### Thú cưng\n| Luật | Mặc định |\n|---|---|\n| Tái tiêm trong N ngày tới | Lượt tiêm có ngày tái tiêm từ hôm nay đến hết hôm nay cộng N ngày, tính cả hôm nay; lịch huỷ không tính |\n| Lịch spa | Loại dịch vụ Spa là spa; loại Tiêm phòng là lượt tiêm |\n| Ngày tái tiêm | Ngày hẹn cộng số ngày tái tiêm của vaccine trong danh mục vaccine |\n\n",
+    [
+     96,
+     142
+    ]
+   ]
+  },
+  "v2": {
+   "sha256": "349f5c1a03f076cc62ccf4b03131a42b4f03af8d9c350518f6571dbe4b6e00da",
+   "dirs": [
+    "training_code/data/synthetic/synth"
+   ],
+   "parts": [
+    [
+     0,
+     96
+    ],
+    "### Spa\n| Luật | Mặc định |\n|---|---|\n| Doanh thu dịch vụ | tổng cột **Tiền** của các phiếu không huỷ, theo ngày trên phiếu |\n| Lượt khách | số phiếu không huỷ, theo ngày trên phiếu |\n| Hoa hồng thợ | tổng **Tiền** các phiếu không huỷ của thợ nhân với **Hoa hồng (%)** của thợ trong `nhan_vien.csv`, làm tròn về đồng |\n\n### Homestay\n| Luật | Mặc định |\n|---|---|\n| Đêm phòng | số đêm từ **Ngày nhận** đến trước **Ngày trả** (ngày trả không tính) rơi trong kỳ, của đặt không huỷ |\n| Doanh thu phòng | **Giá/đêm** nhân với đêm phòng trong kỳ, cộng theo đặt không huỷ |\n| Phòng đang có khách ngày D | đặt không huỷ có Ngày nhận ≤ D < Ngày trả; đếm số phòng khác nhau |\n\n### Gym\n| Luật | Mặc định |\n|---|---|\n| Hội viên còn hiệu lực ngày D | phiếu không huỷ có Ngày bắt đầu ≤ D ≤ Ngày hết hạn |\n| Hội viên mới | phiếu không huỷ có Ngày bắt đầu trong kỳ; mỗi phiếu (Mã HV) là một hội viên mới |\n| Phí thu trong kỳ | tổng cột **Phí** của phiếu không huỷ có Ngày bắt đầu trong kỳ |\n\n### Karaoke\n| Luật | Mặc định |\n|---|---|\n| Giờ hát | Giờ ra trừ Giờ vào, tính bằng giờ (1 giờ 30 phút là 1,5), phiên không huỷ |\n| Doanh thu phòng | **Tiền giờ** cộng **Tiền đồ uống** của phiên không huỷ |\n| Phòng đang có khách ngày D | số phòng khác nhau có phiên không huỷ ghi ngày D |\n\n",
+    [
+     96,
+     142
+    ]
+   ]
+  },
+  "v3": {
+   "sha256": "1cc64f239ac9f97feae8d22ff6c25f6d266c1c9fab6f2d4e403be62dfdfdd3aa",
+   "dirs": [
+    "training_code/data/synthetic/synth2"
+   ],
+   "parts": [
+    [
+     0,
+     96
+    ],
+    "### Cho thuê xe máy\n| Luật | Mặc định |\n|---|---|\n| Phí trễ | Trả xe sau ngày trả dự kiến: 50.000 đ mỗi ngày trễ, tính theo ngày trả thực tế trừ ngày trả dự kiến; không trễ thì 0. Tính theo ngày trả thực tế trong kỳ |\n| Xe đang thuê ngày D | Phiếu có ngày thuê từ D trở về trước và chưa trả hoặc trả sau D; phiếu huỷ không tính |\n| Tiền thuê | Số tiền ghi trên phiếu; phiếu huỷ không tính vào tiền, số phiếu, phí trễ |\n\n### Trung tâm học thêm\n| Luật | Mặc định |\n|---|---|\n| Số buổi còn lại | Số buổi mua trừ số buổi đã học, của đăng ký không huỷ; tính đến hết ngày được hỏi |\n| Nợ học phí | Học phí trừ số đã đóng, không âm; tính trên đăng ký không huỷ |\n| Đăng ký huỷ | Dòng ghi huỷ không tính vào học viên, học phí, số buổi, nợ |\n\n### Phòng khám nha khoa\n| Luật | Mặc định |\n|---|---|\n| Hoa hồng bác sĩ | Số tiền của lượt nhân % hoa hồng ghi trên lượt, làm tròn về đồng từng lượt, rồi cộng theo bác sĩ |\n| Còn nợ | Số tiền trừ đã thanh toán của lượt; lượt huỷ không tính |\n| Lượt huỷ | Không tính vào doanh thu, số lượt khám, hoa hồng |\n\n### Tiệm vàng\n| Luật | Mặc định |\n|---|---|\n| Chênh vàng bán ra − mua vào | Tổng số chỉ của giao dịch bán ra trừ tổng số chỉ của giao dịch mua vào trong kỳ; không tính giao dịch đổi và giao dịch huỷ |\n| Thành tiền giao dịch | Số chỉ × giá/chỉ + tiền công, làm tròn về đồng |\n| Giá vàng ngày D | Giá ghi trong bảng giá vàng của đúng ngày D |\n\n### Giặt ủi\n| Luật | Mặc định |\n|---|---|\n| Trả sau hẹn | Ngày trả lớn hơn ngày hẹn trả; phiếu chưa trả không tính |\n| Phiếu đang giặt ngày D | Phiếu có ngày nhận từ D trở về trước và chưa trả hoặc trả sau D; phiếu huỷ không tính |\n| Phiếu huỷ | Ghi chú huỷ: không tính kg, số phiếu, tiền |\n\n### Giao gas và nước bình\n| Luật | Mặc định |\n|---|---|\n| Vỏ đang ở khách | Tổng số bình giao trừ tổng số vỏ thu về, tính đến hết ngày được hỏi; đơn huỷ không tính |\n| Thành tiền đơn | Số bình giao nhân đơn giá, không gồm cọc vỏ |\n| Đơn huỷ | Không tính vào doanh thu, số bình, số vỏ |\n\n### Shop thời trang\n| Luật | Mặc định |\n|---|---|\n| Doanh thu thuần | Tiền dòng bán trừ tiền dòng đổi trả trong kỳ; không tính dòng huỷ |\n| Lãi gộp | Doanh thu thuần trừ giá vốn: (số lượng bán − số lượng đổi trả) × giá vốn trong danh mục sản phẩm |\n| Tỉ lệ đổi trả | Số lượng đổi trả chia số lượng bán, nhân 100, làm tròn 2 chữ số thập phân |\n\n### Thú cưng\n| Luật | Mặc định |\n|---|---|\n| Tái tiêm trong N ngày tới | Lượt tiêm có ngày tái tiêm từ hôm nay đến hết hôm nay cộng N ngày, tính cả hôm nay; lịch huỷ không tính |\n| Lịch spa | Loại dịch vụ Spa là spa; loại Tiêm phòng là lượt tiêm |\n| Ngày tái tiêm | Ngày hẹn cộng số ngày tái tiêm của vaccine trong danh mục vaccine |\n\n",
+    [
+     96,
+     142
+    ]
+   ]
+  },
+  "v4": {
+   "sha256": "39033855b53648141b1e79fa84e130e1fd3559f4de5fbcabd67bc91150dd466e",
+   "dirs": [
+    "training_code/data/synthetic/synth3",
+    "training_code/data/synthetic/synth3_held"
+   ],
+   "parts": [
+    [
+     0,
+     96
+    ],
+    "### Phòng trọ\n| Luật | Mặc định |\n|---|---|\n| Tiền điện của phòng trong tháng | (Điện mới − Điện cũ) nhân đơn giá điện của tháng. Đơn giá của tháng là đơn giá có **Áp dụng từ** gần nhất không sau ngày 1 của tháng đó (sheet nào là tháng đó). Tiền nước tính tương tự với nước |\n| Tiền phải thu một phòng trong tháng | **Giá thuê/tháng** của phòng trong `phong.csv` cộng tiền điện cộng tiền nước; phòng không có dòng trong sheet tháng đó thì tháng đó không thu |\n| Tiền còn nợ | tiền phải thu trừ **Đã đóng** (ô trống là 0), cộng dồn các dòng trong mọi sheet có đến hết ngày được hỏi |\n| Phòng đang có người thuê ngày D | hợp đồng không huỷ có Ngày vào ≤ D và (Ngày trả để trống hoặc D < Ngày trả); đếm số phòng khác nhau |\n| Hợp đồng thuê mới trong kỳ | số hợp đồng không huỷ có Ngày vào trong kỳ; hợp đồng huỷ (ghi chú có chữ huỷ hoặc hủy) không tính |\n\n### Sân bóng, cầu lông cho thuê theo giờ\n| Luật | Mặc định |\n|---|---|\n| Giờ đặt | Giờ kết thúc trừ Giờ bắt đầu, tính bằng giờ (1 giờ 30 phút là 1,5); lượt đặt huỷ không tính |\n| Tiền thuê sân | tính theo từng nửa giờ: mỗi nửa giờ bằng một nửa **Giá/giờ** của khung giờ chứa giờ bắt đầu của nửa giờ đó (bảng giá theo loại sân trong `bang_gia.csv`); cộng các nửa giờ của lượt không huỷ, theo ngày đá. Cọc không tính vào tiền thuê sân |\n| Giờ cao điểm | các nửa giờ có giờ bắt đầu thuộc khung **Cao điểm** trong `bang_gia.csv` |\n| Sân đang có người đá lúc H ngày D | lượt không huỷ ngày D có Giờ bắt đầu ≤ H < Giờ kết thúc; đếm số sân khác nhau |\n| Khách đặt sân | một tên ghi trên lượt không huỷ là một khách; lượt huỷ không tính |\n\n### Nhóm trẻ, mầm non\n| Luật | Mặc định |\n|---|---|\n| Bé tính học phí tháng M | hồ sơ không huỷ có Ngày nhập học ≤ ngày cuối tháng M và (Ngày thôi học để trống hoặc ≥ ngày 1 tháng M); tính cả tháng, không chia theo ngày |\n| Tiền hoàn nghỉ có phép | số ngày nghỉ có phép (dòng không huỷ có Phép là `có`) của bé trong tháng nhân tiền hoàn mỗi ngày của lớp bé trong `lop.csv`; nghỉ không phép không hoàn |\n| Học phí phải thu tháng M | tổng **Học phí/tháng** của các bé tính học phí tháng M trừ tổng tiền hoàn nghỉ có phép của các bé đó trong tháng M |\n| Bé đang đi học ngày D | hồ sơ không huỷ có Ngày nhập học ≤ D và (Ngày thôi học để trống hoặc D < Ngày thôi học) |\n| Lượt nghỉ | mỗi dòng không huỷ trong `nghi_hoc.xlsx` là một lượt nghỉ của một bé trong một ngày; số ngày nghỉ của bé là số lượt nghỉ của bé |\n\n### Tiệm bánh nhận đặt\n| Luật | Mặc định |\n|---|---|\n| Doanh thu bánh | tổng **Thành tiền** của đơn không huỷ, tính theo **ngày lấy** (không theo ngày đặt); đơn có ngày lấy sau hôm nay chưa tính. Số lượng bán, mặt hàng, nhóm bánh cũng theo ngày lấy |\n| Đơn chưa lấy ngày D | đơn không huỷ có Ngày đặt ≤ D < Ngày lấy |\n| Tiền còn phải thu của đơn | Thành tiền trừ Cọc của đơn; đơn chưa lấy mới còn phải thu |\n| Nhóm bánh | theo cột **Nhóm** của món trong `menu.csv` |\n| Khách đặt bánh | tên trên đơn không huỷ; hai tên chỉ khác chữ hoa chữ thường là một khách |\n\n### Quán ăn có bàn\n| Luật | Mặc định |\n|---|---|\n| Doanh thu hoá đơn | **Tiền món** trừ **Giảm giá** (ô trống là 0); hoá đơn huỷ không tính. Không cộng thêm khoản nào khác. Theo ngày trên hoá đơn |\n| Ca trưa, ca tối | theo Giờ vào: ca trưa là trước 15:00, ca tối là từ 15:00 trở đi |\n| Doanh thu bình quân mỗi khách | doanh thu chia tổng **Số khách** của các hoá đơn không huỷ trong kỳ, làm tròn về đồng, nửa đồng làm tròn lên |\n| Bàn đang có khách lúc H ngày D | hoá đơn không huỷ ngày D có Giờ vào ≤ H < Giờ ra; đếm số bàn khác nhau |\n| Ngày quán có bán | ngày có ít nhất một hoá đơn không huỷ |\n| Nhân viên thu ngân | tên gọi trong cột Thu ngân là tên cuối của nhân viên trong `nhan_vien.csv`, không kể a./c./anh/chị và chữ hoa chữ thường; trả lời bằng họ tên đầy đủ |\n\n### Xưởng may gia công\n| Luật | Mặc định |\n|---|---|\n| Số cái đạt | **SL làm** trừ **SL lỗi**; cái lỗi không được trả công |\n| Tiền công khoán | số cái đạt nhân **Đơn giá/cái** theo (Mã hàng, Công đoạn) trong `don_gia.csv`; dòng huỷ không tính. Cộng theo ngày làm |\n| Tỉ lệ lỗi | tổng SL lỗi chia tổng SL làm của các dòng không huỷ trong kỳ, nhân 100, làm tròn 2 chữ số thập phân |\n| Thợ đi làm trong kỳ | thợ có ít nhất một dòng không huỷ trong kỳ; một thợ đếm một lần |\n| Tên gọi của thợ | tên gọi trong cột Thợ là tên cuối của thợ trong `tho.csv`, không kể anh/chị/a./c. và chữ hoa chữ thường; trả lời bằng họ tên đầy đủ |\n\n### Đại lý vé xe\n| Luật | Mặc định |\n|---|---|\n| Doanh thu vé | **Số ghế** nhân **Giá vé** của vé không huỷ, tính theo **ngày bán** (không theo ngày đi) |\n| Hoa hồng đại lý | doanh thu của vé nhân **Hoa hồng (%)** của nhà xe trên vé (`nha_xe.csv`), làm tròn về đồng từng vé (nửa đồng làm tròn lên), rồi cộng; vé huỷ không tính; theo ngày bán |\n| Ghế đã bán xe chưa chạy ngày D | tổng Số ghế của vé không huỷ có Ngày bán ≤ D < Ngày đi |\n| Tuyến | gọi theo tên trong `tuyen.csv`; xếp hạng tuyến theo số ghế là tổng Số ghế của vé không huỷ, theo ngày bán |\n| Nhân viên bán | tên gọi trong cột Người bán là tên cuối của nhân viên trong `nhan_vien.csv`, không kể a./c./chị và chữ hoa chữ thường; trả lời bằng họ tên đầy đủ |\n\n### Đại lý phân bón, nông sản\n| Luật | Mặc định |\n|---|---|\n| Doanh thu bán hàng | tổng **SL** nhân **Đơn giá** của phiếu không huỷ, theo ngày trên phiếu |\n| Nợ của khách đến hết ngày D | tổng (SL × Đơn giá − Trả ngay, ô trống là 0) của phiếu không huỷ có ngày ≤ D, trừ tổng **Số tiền** các khoản thu nợ không huỷ của khách có ngày ≤ D |\n| Khách | tên trên phiếu hoặc khoản thu nợ không huỷ; hai tên chỉ khác chữ hoa chữ thường hoặc dấu cách thừa là một khách |\n| Bán được bao nhiêu kg | cộng số kg của các phiếu không huỷ có hàng với **ĐV cơ bản** là kg: bán theo bao thì nhân Kg/bao; hàng có đơn vị cơ bản khác không tính |\n| Nhóm hàng | theo cột **Nhóm** của hàng trong `hang.csv` |\n\n",
+    [
+     96,
+     142
+    ]
+   ]
+  },
+  "v5": {
+   "sha256": "d28db92b6ebeece1a6779a0b2981a80aa1b0e593199b71a8babb980100a4b80a",
+   "dirs": [
+    "training_code/data/synthetic/synth4",
+    "training_code/data/synthetic/synth4_held"
+   ],
+   "parts": [
+    [
+     0,
+     96
+    ],
+    "### Shop nhạc cụ\n| Luật | Mặc định |\n|---|---|\n| Doanh thu bán hàng | tổng **so_luong** nhân **don_gia** của phiếu bán không huỷ, theo ngày bán; phiếu trả góp tính đủ giá bán vào ngày bán |\n| Doanh thu thuê đàn | **gia_thang** nhân **so_thang** của phiếu thuê không huỷ, tính vào ngày bắt đầu thuê |\n| Đàn đang cho thuê ngày D | phiếu thuê không huỷ có ngày thuê ≤ D và (ngày trả trống hoặc D < ngày trả); đếm số serial khác nhau |\n| Doanh thu sửa đàn | **tien_cong** cộng **tien_linh_kien** của phiếu sửa không huỷ đã trả đàn, tính vào ngày trả; phiếu chưa trả chưa tính |\n| Còn nợ trả góp | (**so_ky** trừ **da_tra_ky**) nhân **tien_ky** của phiếu bán trả góp không huỷ, cộng lại; tính theo dữ liệu đến hết ngày cuối |\n\n### Tạp hoá\n| Luật | Mặc định |\n|---|---|\n| Doanh thu | tổng **Thành tiền** của dòng bán không huỷ (cả hàng trả tiền ngay và hàng ghi sổ), theo ngày bán; không lấy dòng Tổng cộng |\n| Số lượng quy về đơn vị cơ bản | SL nhân **Hệ số** của ĐV trong `quy_doi.csv`; ĐV không có trong bảng quy đổi là đơn vị cơ bản (hệ số 1). Bán chạy, bán được bao nhiêu <đơn vị> tính theo số này, như §3 |\n| Nợ của khách đến hết ngày D | tổng Thành tiền các dòng bán không huỷ ghi sổ cho khách có ngày ≤ D, trừ tổng **Số tiền** các khoản trả nợ không huỷ của khách có ngày ≤ D; hai tên chỉ khác chữ hoa chữ thường là một khách |\n| Thứ trong tuần | trả lời `Thứ Hai`, `Thứ Ba`, `Thứ Tư`, `Thứ Năm`, `Thứ Sáu`, `Thứ Bảy` hoặc `Chủ nhật`; thứ nào có tổng doanh thu cao nhất từ đầu năm đến hôm nay |\n| Nhóm hàng | theo cột **Nhóm** của hàng trong `hang_hoa.csv` |\n\n### Quán trà sữa\n| Luật | Mặc định |\n|---|---|\n| Doanh thu (gộp) | tổng **Thành tiền** của đơn không huỷ và không hoàn, theo ngày bán; đơn hoàn và đơn huỷ không tính vào doanh thu, số đơn, số ly |\n| Phí sàn | **Thành tiền** của đơn nhân **Phí sàn (%)** của kênh trong `kenh.csv`, làm tròn về đồng từng đơn (nửa đồng làm tròn lên); đơn tại quán không mất phí |\n| Thực nhận | Thành tiền trừ phí sàn của từng đơn không huỷ và không hoàn, rồi cộng; hỏi doanh thu mà không nói thực nhận thì là doanh thu gộp |\n| Đơn bị hoàn trong kỳ | số đơn có chữ hoàn trong ghi chú, theo ngày bán; đơn huỷ không phải đơn hoàn |\n| Đơn qua app | đơn của kênh GrabFood hoặc ShopeeFood |\n| Món bán nhiều | theo tổng **SL** của đơn không huỷ và không hoàn |\n\n### Điện máy nhiều chi nhánh\n| Luật | Mặc định |\n|---|---|\n| Doanh thu | tổng SL nhân giá bán của phiếu không huỷ theo ngày bán; một chi nhánh thì chỉ file của chi nhánh đó, \"cả hai chi nhánh\" hoặc tổng thì cộng cả hai |\n| Lãi gộp | doanh thu trừ SL nhân **Giá vốn** của hàng trong `hang.csv`, phiếu không huỷ |\n| Hạn bảo hành | ngày bán cộng số tháng **Bảo hành (tháng)** của hàng (tháng đích không có ngày đó thì lấy ngày cuối tháng đích); còn bảo hành ngày D khi ngày bán ≤ D ≤ hạn bảo hành. Số máy là tổng SL của phiếu không huỷ |\n| Nhân viên | tên gọi là tên cuối của nhân viên trong `nhan_vien.csv`, không kể a./c./chị và chữ hoa chữ thường; trả lời bằng họ tên đầy đủ; xếp hạng nhân viên theo doanh thu của cả hai chi nhánh |\n| Bán hơn, nhiều hơn | so sánh số đo (doanh thu) của hai chi nhánh trong kỳ hỏi; trả lời đúng hoặc sai |\n\n### Vựa trái cây\n| Luật | Mặc định |\n|---|---|\n| Doanh thu | tổng **Kg** nhân **Giá/kg** của dòng bán không huỷ, theo ngày bán |\n| Hàng nhập, hao hụt trong tháng | đọc ở ô của mặt hàng và tháng đó trong bảng ngang `nhap_hang.xlsx`; không dùng cột Cộng khi hỏi một tháng |\n| Tồn kho đến hết ngày D | tổng kg nhập từ đầu dữ liệu trừ tổng kg bán (dòng không huỷ) trừ tổng kg hao hụt, đến hết ngày D; nhập và hao hụt chỉ ghi theo tháng, nên hỏi đến hết tháng cuối (hôm nay là ngày cuối dữ liệu) thì dùng đủ các tháng |\n| Tỉ lệ hao hụt | tổng kg hao hụt chia tổng kg nhập của cùng kỳ, nhân 100, làm tròn 2 chữ số thập phân |\n| Giá bán ngày D | **Giá/kg** ghi trên dòng bán của mặt hàng trong ngày D |\n\n### Nhà hàng tiệc\n| Luật | Mặc định |\n|---|---|\n| Doanh thu tiệc | **Số bàn** nhân **Giá/bàn** của tiệc không huỷ, tính theo **ngày tổ chức**; tiệc có ngày tổ chức sau hôm nay chưa tính |\n| Giá vốn tiệc | **Số bàn** nhân **Giá vốn/bàn** của loại tiệc trong `gia_von.csv`, tiệc không huỷ, theo ngày tổ chức |\n| Lãi ròng một tháng | doanh thu tiệc của tháng trừ giá vốn tiệc của tháng trừ **mọi khoản** không huỷ trong sổ chi phí có ngày trong tháng đó (mặt bằng, lương, điện nước, khác). Có lời là lãi ròng lớn hơn 0; trả lời đúng hoặc sai |\n| Cọc đang giữ | tổng **Cọc** của tiệc không huỷ có ngày đặt ≤ hôm nay và ngày tổ chức sau hôm nay |\n| Thứ trong tuần | trả lời `Thứ Hai`, `Thứ Ba`, `Thứ Tư`, `Thứ Năm`, `Thứ Sáu`, `Thứ Bảy` hoặc `Chủ nhật`; đếm tiệc không huỷ đã tổ chức (ngày tổ chức đến hết hôm nay) theo thứ của ngày tổ chức |\n\n",
+    [
+     96,
+     142
+    ]
+   ]
+  }
+ }
+}

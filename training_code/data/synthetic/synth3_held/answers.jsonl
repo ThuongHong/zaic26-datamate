@@ -1,0 +1,72 @@
+{"id": "q_s3_phongtro_1", "type": "number", "answer": 6988200, "alias": []}
+{"id": "q_s3_phongtro_2", "type": "number", "answer": 14, "alias": []}
+{"id": "q_s3_phongtro_3", "type": "list", "answer": ["P11", "P12", "P06"], "alias": []}
+{"id": "q_s3_phongtro_4", "type": "string", "answer": "P01", "alias": []}
+{"id": "q_s3_phongtro_5", "type": "percent", "answer": 18.26, "alias": []}
+{"id": "q_s3_phongtro_6", "type": "percent", "answer": -0.6, "alias": []}
+{"id": "q_s3_phongtro_7", "type": "number", "answer": 13, "alias": []}
+{"id": "q_s3_phongtro_8", "type": "number", "answer": 25017400, "alias": []}
+{"id": "q_s3_phongtro_9", "type": "unanswerable", "answer": null, "alias": [], "reason": "File không có sổ chi phí hay tiền sửa chữa nên không trả lời được."}
+{"id": "q_s3_sanbong_1", "type": "number", "answer": 64965000, "alias": []}
+{"id": "q_s3_sanbong_2", "type": "number", "answer": 179, "alias": []}
+{"id": "q_s3_sanbong_3", "type": "number", "answer": 21, "alias": []}
+{"id": "q_s3_sanbong_4", "type": "list", "answer": ["Sân 5A", "Cầu lông 1", "Sân 7A"], "alias": []}
+{"id": "q_s3_sanbong_5", "type": "string", "answer": "Sân 7A", "alias": []}
+{"id": "q_s3_sanbong_6", "type": "percent", "answer": 79.08, "alias": []}
+{"id": "q_s3_sanbong_7", "type": "percent", "answer": -4.87, "alias": []}
+{"id": "q_s3_sanbong_8", "type": "number", "answer": 3, "alias": []}
+{"id": "q_s3_sanbong_9", "type": "unanswerable", "answer": null, "alias": [], "reason": "File không ghi chi phí điện chiếu sáng nên không trả lời được."}
+{"id": "q_s3_mamnon_1", "type": "number", "answer": 93975000, "alias": []}
+{"id": "q_s3_mamnon_2", "type": "number", "answer": 66, "alias": []}
+{"id": "q_s3_mamnon_3", "type": "number", "answer": 21, "alias": []}
+{"id": "q_s3_mamnon_4", "type": "list", "answer": ["Nguyễn Thị Vy", "Huỳnh Minh Quân", "Võ Ngọc Dung"], "alias": []}
+{"id": "q_s3_mamnon_5", "type": "string", "answer": "Lá", "alias": []}
+{"id": "q_s3_mamnon_6", "type": "percent", "answer": 18.84, "alias": []}
+{"id": "q_s3_mamnon_7", "type": "percent", "answer": 20.93, "alias": []}
+{"id": "q_s3_mamnon_8", "type": "number", "answer": 59, "alias": []}
+{"id": "q_s3_mamnon_9", "type": "unanswerable", "answer": null, "alias": [], "reason": "File chỉ ghi nghỉ có phép hay không phép, không ghi lý do nghỉ nên không đếm được."}
+{"id": "q_s3_tiembanh_1", "type": "number", "answer": 42350000, "alias": []}
+{"id": "q_s3_tiembanh_2", "type": "number", "answer": 18, "alias": []}
+{"id": "q_s3_tiembanh_3", "type": "list", "answer": ["Bánh cuộn dâu", "Tart trứng (hộp 6)", "Bánh mì hoa cúc"], "alias": []}
+{"id": "q_s3_tiembanh_4", "type": "string", "answer": "Bánh kem trái cây 24cm", "alias": ["BK tcây 24", "BK05"]}
+{"id": "q_s3_tiembanh_5", "type": "percent", "answer": 45.69, "alias": []}
+{"id": "q_s3_tiembanh_6", "type": "percent", "answer": -5.76, "alias": []}
+{"id": "q_s3_tiembanh_7", "type": "number", "answer": 10, "alias": []}
+{"id": "q_s3_tiembanh_8", "type": "number", "answer": 3401000, "alias": []}
+{"id": "q_s3_tiembanh_9", "type": "unanswerable", "answer": null, "alias": [], "reason": "File không ghi chi phí nhập nguyên liệu nên không trả lời được."}
+{"id": "q_s3_quanan_1", "type": "number", "answer": 166489000, "alias": []}
+{"id": "q_s3_quanan_2", "type": "number", "answer": 149, "alias": []}
+{"id": "q_s3_quanan_3", "type": "list", "answer": ["B12", "B14", "B11"], "alias": []}
+{"id": "q_s3_quanan_4", "type": "string", "answer": "Trần Thị Lan", "alias": ["Lan", "c.Lan", "chị Lan", "C Lan"]}
+{"id": "q_s3_quanan_5", "type": "percent", "answer": 60.35, "alias": []}
+{"id": "q_s3_quanan_6", "type": "percent", "answer": 8.04, "alias": []}
+{"id": "q_s3_quanan_7", "type": "number", "answer": 4, "alias": []}
+{"id": "q_s3_quanan_8", "type": "number", "answer": 143128, "alias": []}
+{"id": "q_s3_quanan_9", "type": "unanswerable", "answer": null, "alias": [], "reason": "File chỉ ghi tổng tiền món của hoá đơn, không ghi từng món nên không trả lời được."}
+{"id": "q_s3_xuongmay_1", "type": "number", "answer": 56256160, "alias": []}
+{"id": "q_s3_xuongmay_2", "type": "number", "answer": 239, "alias": []}
+{"id": "q_s3_xuongmay_3", "type": "number", "answer": 10, "alias": []}
+{"id": "q_s3_xuongmay_4", "type": "list", "answer": ["Lê Văn Dũng", "Nguyễn Thị Hoa", "Huỳnh Văn Phát"], "alias": []}
+{"id": "q_s3_xuongmay_5", "type": "string", "answer": "QS02", "alias": []}
+{"id": "q_s3_xuongmay_6", "type": "percent", "answer": 1.77, "alias": []}
+{"id": "q_s3_xuongmay_7", "type": "percent", "answer": 0.86, "alias": []}
+{"id": "q_s3_xuongmay_8", "type": "number", "answer": 6818620, "alias": []}
+{"id": "q_s3_xuongmay_9", "type": "unanswerable", "answer": null, "alias": [], "reason": "File không ghi vải tiêu thụ nên không trả lời được."}
+{"id": "q_s3_vexe_1", "type": "number", "answer": 76110000, "alias": []}
+{"id": "q_s3_vexe_2", "type": "number", "answer": 185, "alias": []}
+{"id": "q_s3_vexe_3", "type": "list", "answer": ["Sài Gòn - Đà Lạt", "Sài Gòn - Nha Trang", "Sài Gòn - Vũng Tàu"], "alias": []}
+{"id": "q_s3_vexe_4", "type": "string", "answer": "Nguyễn Văn Phú", "alias": ["Phú", "A.Phú", "a Phú"]}
+{"id": "q_s3_vexe_5", "type": "percent", "answer": 31.42, "alias": []}
+{"id": "q_s3_vexe_6", "type": "percent", "answer": 1.36, "alias": []}
+{"id": "q_s3_vexe_7", "type": "number", "answer": 20, "alias": []}
+{"id": "q_s3_vexe_8", "type": "number", "answer": 4687900, "alias": []}
+{"id": "q_s3_vexe_9", "type": "unanswerable", "answer": null, "alias": [], "reason": "File không ghi giờ xe chạy hay chạy trễ nên không trả lời được."}
+{"id": "q_s3_nongsan_1", "type": "number", "answer": 343574300, "alias": []}
+{"id": "q_s3_nongsan_2", "type": "number", "answer": 14, "alias": []}
+{"id": "q_s3_nongsan_3", "type": "list", "answer": ["Chú Ba", "Chú Sáu", "Chị Chín"], "alias": []}
+{"id": "q_s3_nongsan_4", "type": "string", "answer": "NPK 16-16-8 Đầu Trâu", "alias": ["PB01"]}
+{"id": "q_s3_nongsan_5", "type": "percent", "answer": 4.91, "alias": []}
+{"id": "q_s3_nongsan_6", "type": "percent", "answer": 26.11, "alias": []}
+{"id": "q_s3_nongsan_7", "type": "number", "answer": 22917300, "alias": []}
+{"id": "q_s3_nongsan_8", "type": "number", "answer": 9456, "alias": []}
+{"id": "q_s3_nongsan_9", "type": "unanswerable", "answer": null, "alias": [], "reason": "File không ghi nhập hàng nên không trả lời được."}
